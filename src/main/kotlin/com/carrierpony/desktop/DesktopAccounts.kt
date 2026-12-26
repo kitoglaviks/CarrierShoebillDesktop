@@ -1,5 +1,5 @@
 // DesktopAccounts.kt
-// CarrierPony Desktop. The identities on this computer: create one, bring one over from a phone
+// CarrierShoebill Desktop. The identities on this computer: create one, bring one over from a phone
 // backup, import an existing OpenPGP key, export a backup, list, remove. It is the identity half
 // of Android's AppModel, without the UI state. Record and backup formats are the vendored ones,
 // so a backup made here restores on a phone and the reverse.
@@ -12,6 +12,7 @@ package com.carrierpony.desktop
 import com.carrierpony.app.crypto.Fingerprint
 import com.carrierpony.app.identity.Identity
 import com.carrierpony.app.identity.IdentityBackup
+import com.carrierpony.app.identity.BackupException
 import com.carrierpony.app.identity.IdentityStore
 import com.carrierpony.app.identity.KeyImport
 import com.carrierpony.app.identity.PassphraseVault
@@ -51,13 +52,14 @@ class DesktopAccounts(private val storage: DesktopStorage, private val prefs: De
     /** Generate a fresh identity. As on the phones from 4.0, a new identity is OpenPGP v6: an
      *  Ed25519 primary key that signs, and an ML-KEM-768 + X25519 subkey for encryption.
      *  Identities made before this stay v4 and keep working; nothing converts them. The user id
-     *  email is the same placeholder the phones use; CarrierPony has no accounts and never
+     *  email is the same placeholder the phones use; CarrierShoebill has no accounts and never
      *  shows it. */
-    fun create(name: String, email: String = "user@carrierpony.app"): Identity {
-        val generated = CPIdentityGenerator.generateV6Identity(name, email)
+    fun create(name: String, email: String = "user@carriershoebill.invalid", options: com.carrierpony.core.IdentityOptions = com.carrierpony.core.IdentityOptions()): Identity {
+        val generated = options.generate(name, email)
         val fingerprint = Fingerprint.from(generated.fingerprint)
             ?: throw IllegalStateException("generated key has no usable fingerprint")
-        val identity = Identity(fingerprint, generated.secretKey, generated.armoredPublicKey)
+        val identity = Identity(fingerprint, generated.secretKey, generated.armoredPublicKey, options.passphrase.isNotEmpty())
+        if (identity.protected) check(passphrases.store(options.passphrase, fingerprint.hex))
         identities.save(identity)
         setProfileName(fingerprint.hex, name)
         return identity
@@ -65,8 +67,9 @@ class DesktopAccounts(private val storage: DesktopStorage, private val prefs: De
 
     /** Restore a phone (or desktop) identity backup. Throws BackupException on a wrong
      *  passphrase or a malformed blob. */
-    fun restoreBackup(blob: String, passphrase: String): Identity {
-        val identity = IdentityBackup.restore(blob.trim(), passphrase)
+    fun restoreBackup(blob: String, passphrase: String, keyPass: String = ""): Identity {
+        val identity = IdentityBackup.restore(blob.trim(), passphrase, keyPass)
+        if (identity.protected && !passphrases.store(keyPass,identity.fingerprint.hex)) throw BackupException.malformed()
         identities.save(identity)
         return identity
     }

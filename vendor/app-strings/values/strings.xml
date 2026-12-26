@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CarrierPony</string>
-    <string name="lock_title">CarrierPony is locked</string>
+    <string name="app_name">CarrierShoebill</string>
+    <string name="lock_title">CarrierShoebill is locked</string>
     <string name="lock_body">Unlock with your fingerprint, face, or device credential.</string>
     <string name="lock_unlock">Unlock</string>
     <string name="lock_dropped_title">Nothing was saved</string>
-    <string name="lock_dropped_body">The system dialog was open for more than two minutes, so App Lock came on and CarrierPony didn\'t use what you picked. Nothing was saved or attached. Please try again.</string>
+    <string name="lock_dropped_body">The system dialog was open for more than two minutes, so App Lock came on and CarrierShoebill didn\'t use what you picked. Nothing was saved or attached. Please try again.</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_done">Done</string>
     <string name="common_back">Back</string>
@@ -63,9 +63,9 @@
     <string name="export_encrypt">Encrypt with a passphrase</string>
     <string name="export_passphrase">Passphrase</string>
     <string name="export_confirm">Confirm passphrase</string>
-    <string name="export_encrypt_note">The file is sealed with your passphrase, the same encryption as an identity backup, and opens in CarrierPony or any OpenPGP tool. Without the passphrase it cannot be read, so keep it safe.</string>
+    <string name="export_encrypt_note">The file is sealed with your passphrase, the same encryption as an identity backup, and opens in CarrierShoebill or any OpenPGP tool. Without the passphrase it cannot be read, so keep it safe.</string>
     <string name="export_plaintext_warning">The file is written as plain, unencrypted text. Anyone who gets it can read the whole conversation.</string>
-    <string name="export_expiry_warning">Messages auto-expire in CarrierPony, but an exported copy does not, so it outlives the disappear time. Attachments are listed by name; their contents are not included.</string>
+    <string name="export_expiry_warning">Messages auto-expire in CarrierShoebill, but an exported copy does not, so it outlives the disappear time. Attachments are listed by name; their contents are not included.</string>
     <string name="export_action">Export</string>
     <string name="export_need_passphrase">Enter a passphrase to encrypt the export.</string>
     <string name="export_passphrase_mismatch">The passphrases don\'t match.</string>
@@ -99,8 +99,8 @@
     <string name="group_rename">Rename group</string>
     <string name="group_add_members">Add members</string>
     <string name="group_needs_update_title">Update needed first</string>
-    <string name="group_needs_update_body">This group would include someone with a new 4.0 identity, which older versions of CarrierPony can\'t see. Ask these people to update to version 4.0 or later: %1$s. If they already have, try again once they\'ve been online.</string>
-    <string name="channel_needs_update">This channel\'s admin is on an older CarrierPony. Ask them to update to version 4.0 or later, then subscribe again.</string>
+    <string name="group_needs_update_body">This group would include someone with a new 4.0 identity, which older versions of CarrierShoebill can\'t see. Ask these people to update to version 4.0 or later: %1$s. If they already have, try again once they\'ve been online.</string>
+    <string name="channel_needs_update">This channel\'s admin is on an older CarrierShoebill. Ask them to update to version 4.0 or later, then subscribe again.</string>
     <string name="group_admin">Admin</string>
     <string name="group_remove">Remove</string>
     <string name="group_add">Add</string>
@@ -156,7 +156,7 @@
     <string name="settings_restore_hint">Bring an identity back from a backup</string>
     <string name="settings_import_key_hint">Use an OpenPGP key you already have</string>
     <string name="settings_app_lock_hint">Unlock the app with your fingerprint or face</string>
-    <string name="settings_send_feedback_hint">Opens your email app</string>
+    <string name="settings_send_feedback_hint">Opens GitHub Issues</string>
     <string name="settings_reset_onboarding_hint">Show the first-run setup again. Nothing is erased.</string>
     <string name="settings_sign_out_hint">Remove this identity and its keys from this device</string>
     <string name="settings_reset_app_hint">Erase your identity, contacts, messages, files and settings</string>
@@ -196,7 +196,7 @@
     <string name="backup_share_failed">Couldn\'t share the file. Try Copy instead.</string>
     <string name="backup_share_chooser">Share backup</string>
     <string name="restore_title">Import Backup</string>
-    <string name="restore_body">Paste an encrypted CarrierPony backup and enter its passphrase to restore your identity on this device.</string>
+    <string name="restore_body">Paste an encrypted CarrierShoebill backup and enter its passphrase to restore your identity on this device.</string>
     <string name="restore_button">Restore</string>
     <string name="restore_failed">Couldn\'t restore. Check the backup text and passphrase.</string>
     <string name="import_title">Import a Key</string>
@@ -208,7 +208,7 @@
     <string name="import_replaces">Importing replaces your current identity on this device. Back it up first if you still need it.</string>
     <string name="import_file_unreadable">Couldn\'t read that file as a text key.</string>
     <string name="import_failed">Import failed.</string>
-    <string name="report_intro">Your report goes to CarrierPony\'s developer for review. Because messages are end to end encrypted, only what you include below is shared.</string>
+    <string name="report_intro">Your report goes to CarrierShoebill\'s developer for review. Because messages are end to end encrypted, only what you include below is shared.</string>
     <string name="report_reason">Reason</string>
     <string name="report_spam">Spam</string>
     <string name="report_harassment">Harassment or abuse</string>
@@ -237,8 +237,8 @@
     <string name="pair_enter_invite">Enter an invite</string>
     <string name="pair_hub_hint">In person, one scan pairs both phones. A remote invite connects you right away; compare the safety number afterward to mark the contact verified.</string>
     <string name="pair_pairing">Pairing…</string>
-    <string name="pair_bad_qr">That QR code isn\'t a valid CarrierPony code, or its fingerprint doesn\'t match its key.</string>
-    <string name="pair_scan_prompt">Scan a CarrierPony code</string>
+    <string name="pair_bad_qr">That QR code isn\'t a valid CarrierShoebill code, or its fingerprint doesn\'t match its key.</string>
+    <string name="pair_scan_prompt">Scan a CarrierShoebill code</string>
     <string name="pair_your_code_cd">Your pairing code</string>
     <string name="pair_preparing">Preparing your code…</string>
     <string name="pair_your_fingerprint">Your fingerprint</string>
@@ -255,12 +255,12 @@
     <string name="pair_demo_needs_identity">Create an identity first, then try the demo code again.</string>
     <string name="pair_couldnt_pair_invite">Couldn\'t pair. Check the invite and your connection.</string>
     <string name="pair_couldnt_pair">Couldn\'t pair. Check your connection and try again.</string>
-    <string name="pair_peer_needs_update">This contact is on an older CarrierPony. Ask them to update to version 4.0 or later, then pair again.</string>
-    <string name="pair_needs_4_0_note">The other person needs CarrierPony 4.0 or later to use this code.</string>
+    <string name="pair_peer_needs_update">This contact is on an older CarrierShoebill. Ask them to update to version 4.0 or later, then pair again.</string>
+    <string name="pair_needs_4_0_note">The other person needs CarrierShoebill 4.0 or later to use this code.</string>
     <string name="pair_add_by_key">Add by public key</string>
     <string name="pair_add_by_key_title">Add by Public Key</string>
-    <string name="pair_key_intro">Paste the other person\'s CarrierPony public key, or open it from a file. They get a request to add you back.</string>
-    <string name="pair_key_needs_4_0_note">The other person needs CarrierPony 4.0 or later to see your request.</string>
+    <string name="pair_key_intro">Paste the other person\'s CarrierShoebill public key, or open it from a file. They get a request to add you back.</string>
+    <string name="pair_key_needs_4_0_note">The other person needs CarrierShoebill 4.0 or later to see your request.</string>
     <string name="pair_key_open_file">Open a file</string>
     <string name="pair_key_pick_app">Pick from a key app</string>
     <string name="pair_key_pgpony_note">Picking from PGPony needs PGPony 4.8.1 or later.</string>
@@ -268,10 +268,10 @@
     <string name="pair_key_add">Add contact</string>
     <string name="pair_key_err_secret">That is a private key. Never give a private key to anyone. Ask the other person for their public key.</string>
     <string name="pair_key_err_not_key">That doesn\'t look like a public key.</string>
-    <string name="pair_key_err_unsupported">CarrierPony can\'t use this kind of key. Ask the other person for the public key from their CarrierPony app.</string>
+    <string name="pair_key_err_unsupported">CarrierShoebill can\'t use this kind of key. Ask the other person for the public key from their CarrierShoebill app.</string>
     <string name="pair_key_err_own">That is your own key.</string>
     <string name="pair_key_err_already">%1$s is already in your contacts.</string>
-    <string name="pair_key_err_not_on_relay">Nobody with this key is on the relay you use. Check that they have set up CarrierPony with this key.</string>
+    <string name="pair_key_err_not_on_relay">Nobody with this key is on the relay you use. Check that they have set up CarrierShoebill with this key.</string>
     <string name="pair_key_err_send">Couldn\'t send the request. Check your connection and try again.</string>
     <string name="pair_key_err_file">Couldn\'t read that file.</string>
     <string name="pair_sub_request_sent">Request sent. You can write to them now, and they\'ll see your messages once they accept. This contact is unverified until you compare the safety number.</string>
@@ -305,8 +305,8 @@
     <string name="onb_e2e_body">Only you and the people you pair with can read your messages and open your files.</string>
     <string name="onb_pair_title">Pair to connect</string>
     <string name="onb_pair_body">Swap an invite in person or over any channel you trust. A safety number confirms it\'s really them.</string>
-    <string name="onb_relay_title">The relay knows nothing</string>
-    <string name="onb_relay_body">Our server only forwards sealed envelopes. No names, no message contents, no plaintext.</string>
+    <string name="onb_relay_title">Choose your relay</string>
+    <string name="onb_relay_body">Your server handles delivery metadata. Messages, reactions and file contents are encrypted on your device.</string>
     <string name="onb_identity_ready">Your identity is ready</string>
     <string name="onb_fpr_hint">This is your fingerprint — how others confirm it\'s you.</string>
     <string name="onb_generating">Generating your keys…</string>
@@ -326,21 +326,21 @@
     <string name="onb_connect_body">Pair with a friend now by swapping an invite, or do it any time from the app.</string>
     <string name="onb_pair_now">Pair Now</string>
     <string name="onb_done_title">You\'re all set</string>
-    <string name="onb_done_body">Your identity is on this device and ready. Welcome to CarrierPony.</string>
-    <string name="onb_enter">Enter CarrierPony</string>
+    <string name="onb_done_body">Your identity is on this device and ready. Welcome to CarrierShoebill.</string>
+    <string name="onb_enter">Enter CarrierShoebill</string>
     <string name="settings_legal">Legal</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_terms">Terms of Service</string>
-    <string name="exit_q">Exit CarrierPony?</string>
+    <string name="exit_q">Exit CarrierShoebill?</string>
     <string name="exit_body">Are you sure you want to close the app?</string>
     <string name="exit_confirm">Exit</string>
     <string name="settings_support">Support</string>
     <string name="settings_send_feedback">Send Feedback</string>
-    <string name="feedback_subject">CarrierPony for Android — feedback</string>
+    <string name="feedback_subject">CarrierShoebill for Android — feedback</string>
     <string name="edu_title">How Encryption Works</string>
-    <string name="edu_intro">CarrierPony protects every message and file with OpenPGP, a battle-tested encryption standard. Here\'s what that means for you, in plain language.</string>
+    <string name="edu_intro">CarrierShoebill protects every message and file with OpenPGP, a battle-tested encryption standard. Here\'s what that means for you, in plain language.</string>
     <string name="edu_keys_title">Your keys</string>
-    <string name="edu_keys_body">When you set up CarrierPony, your device creates a key pair: a public key you share by pairing, and a private key that never leaves your device. Anyone can lock a message with your public key, but only your private key can unlock it.</string>
+    <string name="edu_keys_body">When you set up CarrierShoebill, your device creates a key pair: a public key you share by pairing, and a private key that never leaves your device. Anyone can lock a message with your public key, but only your private key can unlock it.</string>
     <string name="edu_e2e_title">End to end, always</string>
     <string name="edu_e2e_body">Messages and files are encrypted on your device before they are sent, and only decrypted on your contact\'s device. The relay in between forwards sealed envelopes and cannot read them — neither can we.</string>
     <string name="edu_verify_title">Verifying contacts</string>
@@ -348,7 +348,7 @@
     <string name="edu_practices_title">Good habits</string>
     <string name="edu_practices_body">Keep the app lock on. Back up your identity and store the passphrase somewhere safe. Verify your contacts, and share invites only over channels you trust. If you lose your device, restore from your backup and pair again.</string>
     <string name="edu_more_title">Want to dig deeper?</string>
-    <string name="edu_more_body">CarrierPony\'s cryptography is built on PGPonyCore, which is open source — anyone can inspect exactly how the encryption works.</string>
+    <string name="edu_more_body">CarrierShoebill\'s cryptography is built on PGPonyCore, which is open source — anyone can inspect exactly how the encryption works.</string>
     <string name="push_channel_name">Messages</string>
     <string name="push_channel_desc">New encrypted messages</string>
     <string name="push_body">You have a new message.</string>
@@ -357,20 +357,20 @@
     <string name="settings_relay">Relay</string>
     <string name="relay_server">Relay Server</string>
     <string name="relay_custom">Custom</string>
-    <string name="relay_default">Default</string>
+    <string name="relay_default">Not configured</string>
     <string name="relay_current">Current relay</string>
     <string name="relay_custom_section">Custom relay</string>
     <string name="relay_test">Test Connection</string>
     <string name="relay_reachable">Relay reachable and speaking the protocol</string>
     <string name="relay_bad_url">Enter a valid https:// address</string>
     <string name="relay_unreachable">Couldn\'t reach it: %1$s</string>
-    <string name="relay_footer">Must be an https address. You can only exchange messages with people whose app points at the same relay, so switch before you pair, or re-pair afterward. A self-hosted relay can\'t send push notifications, so you\'ll receive messages when CarrierPony is open.</string>
+    <string name="relay_footer">Must be an https address. You can only exchange messages with people whose app points at the same relay, so switch before you pair, or re-pair afterward. A self-hosted relay can\'t send push notifications, so you\'ll receive messages when CarrierShoebill is open.</string>
     <string name="relay_use">Use This Relay</string>
-    <string name="relay_reset">Reset to CarrierPony Relay</string>
+    <string name="relay_reset">Clear relay address</string>
     <string name="relay_use_q">Use this relay?</string>
-    <string name="relay_switch_body">Quit and reopen CarrierPony to connect to the new relay. Your identity stays on this device, but you\'ll need to pair again with contacts on the new relay.</string>
+    <string name="relay_switch_body">Connect to this relay now? You may need to pair again. Your identity stays on this device.</string>
     <string name="relay_saved">Relay saved</string>
-    <string name="relay_saved_body">Quit and reopen CarrierPony for the change to take effect.</string>
+    <string name="relay_saved_body">Relay settings saved. Everyone in the conversation needs to use the same server.</string>
 
     <!-- Relay setup during onboarding -->
     <string name="relay_onb_use">Use a custom relay</string>
@@ -384,8 +384,8 @@
 
     <!-- Push gateway opt-in -->
     <string name="relay_push_header">Push notifications</string>
-    <string name="relay_push_toggle">Use CarrierPony\'s push service</string>
-    <string name="relay_push_notice">A relay you run yourself can\'t send push notifications. Turn this on to be woken through CarrierPony\'s push service instead. It only ever receives a signal that a message is waiting, never the sender or the message. Left off, you get messages when the app is open.</string>
+    <string name="relay_push_toggle">Use CarrierShoebill\'s push service</string>
+    <string name="relay_push_notice">A relay you run yourself can\'t send push notifications. Turn this on to be woken through CarrierShoebill\'s push service instead. It only ever receives a signal that a message is waiting, never the sender or the message. Left off, you get messages when the app is open.</string>
     <string name="settings_account_sub">Profile, pairing, backup, app lock</string>
     <string name="settings_relay_sub">Choose or self-host your relay</string>
     <string name="settings_more_from">More from NorseHorse</string>
@@ -401,7 +401,7 @@
     <string name="settings_sub_stegpony">Hide messages in photos</string>
     <string name="settings_pony_family">See the full pony family</string>
     <string name="settings_pony_family_sub">Every NorseHorse app in one place</string>
-    <string name="settings_source_repo">CarrierPony on GitHub</string>
+    <string name="settings_source_repo">CarrierShoebill on GitHub</string>
     <string name="settings_source_core">Auditable crypto core</string>
     <string name="chat_sealed">Sealed</string>
     <string name="chat_standard">Standard</string>
@@ -419,7 +419,7 @@
     <string name="accounts_add_limit">Separate accounts keep their messages and contacts apart on this device. They don\'t hide from the relay that both come from the same device and network, so anyone watching the relay could still tell they\'re linked.</string>
     <string name="accounts_continue">Continue</string>
     <string name="settings_lan_title">Local network</string>
-    <string name="settings_lan_sub">CarrierPony devices nearby</string>
+    <string name="settings_lan_sub">CarrierShoebill devices nearby</string>
     <string name="settings_lan_direct">Direct on this network</string>
     <string name="settings_lan_reachable">Contacts reachable directly</string>
     <string name="settings_lan_direct_sub">Reach contacts on this Wi-Fi without the relay. This shares your device\'s local IP with a contact you message directly. Off keeps everything on the relay.</string>
@@ -469,12 +469,12 @@
     <string name="notif_heading_mode">How you\'re notified</string>
     <string name="notif_mode_fcm">New messages arrive as a push through Google\'s Firebase Cloud Messaging. Google sees that something arrived, never who sent it or what it says.</string>
     <string name="notif_mode_up">New messages arrive as a push through %1$s as soon as they\'re sent.</string>
-    <string name="notif_mode_pending">Waiting for %1$s to finish setting up. Until it does, CarrierPony checks for new messages in the background.</string>
-    <string name="notif_mode_check">While it\'s closed, CarrierPony checks for new messages about every 15 minutes. Android can stretch that to save battery, so a notification may come some time after the message.</string>
+    <string name="notif_mode_pending">Waiting for %1$s to finish setting up. Until it does, CarrierShoebill checks for new messages in the background.</string>
+    <string name="notif_mode_check">While it\'s closed, CarrierShoebill checks for new messages about every 15 minutes. Android can stretch that to save battery, so a notification may come some time after the message.</string>
     <string name="notif_heading_service">Push service</string>
     <string name="notif_option_none">None, check in the background</string>
     <string name="notif_none_installed">No UnifiedPush distributor is installed. Install one, such as Sunup or ntfy, to get notifications as messages arrive.</string>
-    <string name="notif_gateway_needed">Your relay can\'t send push notifications itself. Turn on Push notifications in Relay settings to use UnifiedPush with it. Until then, CarrierPony checks in the background.</string>
+    <string name="notif_gateway_needed">Your relay can\'t send push notifications itself. Turn on Push notifications in Relay settings to use UnifiedPush with it. Until then, CarrierShoebill checks in the background.</string>
     <string name="notif_privacy_up">The UnifiedPush server learns when this device gets a message, never who sent it or what it says. Running your own server keeps that with you.</string>
     <string name="notif_system_settings">System notification settings</string>
 
@@ -494,4 +494,22 @@
     <string name="about_build_foss">F-Droid and direct install</string>
     <string name="about_build_play" translatable="false">Google Play</string>
     <string name="about_version_value" translatable="false">%1$s (%2$d)</string>
+    <string name="cs_profile">Profile</string>
+    <string name="cs_sign">Signing</string>
+    <string name="cs_enc">Encryption</string>
+    <string name="cs_advanced">Advanced settings</string>
+    <string name="cs_simple">Use default profile</string>
+    <string name="cs_pass">Key passphrase (optional)</string>
+    <string name="cs_repeat">Repeat passphrase</string>
+    <string name="cs_mismatch">Passphrases do not match</string>
+    <string name="cs_days">Valid for days (0 = no expiry)</string>
+    <string name="cs_classic">This key uses classical encryption.</string>
+    <string name="cs_relay">Enter the HTTPS address of your relay. The CarrierShoebill server keeps undelivered content for up to one hour. Open the app to receive it.</string>
+    <string name="cs_invite">Relay invitation code (optional)</string>
+    <string name="cs_warn">Some recipients have no verified post-quantum encryption key.</string>
+    <string name="cs_react">React</string>
+    <string name="cs_remove">Remove reaction</string>
+    <string name="cs_reply">Reply</string>
+    <string name="cs_notice">reacted to your message</string>
+    <string name="cs_key_error">Unable to generate this key.</string>
 </resources>

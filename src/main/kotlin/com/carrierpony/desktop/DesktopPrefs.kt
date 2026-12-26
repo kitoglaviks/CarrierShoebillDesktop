@@ -1,5 +1,5 @@
 // DesktopPrefs.kt
-// CarrierPony Desktop. Plain, non-secret settings (the relay URL, the per-install device id,
+// CarrierShoebill Desktop. Plain, non-secret settings (the relay URL, the per-install device id,
 // feature toggles): the desktop counterpart of Android's "cp.prefs" SharedPreferences. One JSON
 // file in the data directory. Nothing secret belongs here; secrets go through SecureKV.
 

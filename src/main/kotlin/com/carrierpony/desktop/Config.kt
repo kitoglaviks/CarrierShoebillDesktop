@@ -1,5 +1,5 @@
 // Config.kt
-// CarrierPony Desktop: per-OS app paths + version constants (PGPony / RelayPony Config pattern).
+// CarrierShoebill Desktop: per-OS app paths + version constants (PGPony / RelayPony Config pattern).
 
 package com.carrierpony.desktop
 
@@ -26,22 +26,22 @@ object Config {
      * (0700) where the filesystem supports POSIX permissions:
      *   macOS   ~/Library/Application Support/CarrierPony
      *   Linux   $XDG_DATA_HOME/carrierpony  (fallback ~/.local/share/carrierpony)
-     *   Windows %APPDATA%\CarrierPony
+     *   Windows %APPDATA%\CarrierShoebill
      */
     val dataDir: Path by lazy {
         val home = System.getProperty("user.home")
         val os = System.getProperty("os.name").lowercase()
         val dir: Path = when {
-            os.contains("mac") -> Paths.get(home, "Library", "Application Support", "CarrierPony")
+            os.contains("mac") -> Paths.get(home, "Library", "Application Support", "CarrierShoebill")
             os.contains("win") -> {
                 val appData = System.getenv("APPDATA")
-                if (appData.isNullOrBlank()) Paths.get(home, "AppData", "Roaming", "CarrierPony")
-                else Paths.get(appData, "CarrierPony")
+                if (appData.isNullOrBlank()) Paths.get(home, "AppData", "Roaming", "CarrierShoebill")
+                else Paths.get(appData, "CarrierShoebill")
             }
             else -> {
                 val xdg = System.getenv("XDG_DATA_HOME")
-                if (xdg.isNullOrBlank()) Paths.get(home, ".local", "share", "carrierpony")
-                else Paths.get(xdg, "carrierpony")
+                if (xdg.isNullOrBlank()) Paths.get(home, ".local", "share", "carriershoebill")
+                else Paths.get(xdg, "carriershoebill")
             }
         }
         Files.createDirectories(dir)

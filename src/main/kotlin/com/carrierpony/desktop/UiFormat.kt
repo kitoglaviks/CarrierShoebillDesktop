@@ -1,5 +1,5 @@
 // UiFormat.kt
-// CarrierPony Desktop. The pure label formatters the list and thread use, a copy of Android's
+// CarrierShoebill Desktop. The pure label formatters the list and thread use, a copy of Android's
 // ui/Components.kt UiFormat (DRIFT WATCH: ui/ is not vendored). English defaults keep the object
 // testable without resources; the tr-backed wrappers below give the UI the localized words.
 

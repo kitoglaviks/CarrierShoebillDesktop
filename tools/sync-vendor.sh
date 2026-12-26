@@ -22,7 +22,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ANDROID_ROOT="${1:-$REPO_ROOT/../CarrierPonyAndroid}"
+ANDROID_ROOT="${1:-$REPO_ROOT/../CarrierShoebillAndroid}"
 CORE="$ANDROID_ROOT/carrierponycore/src"
 
 [ -d "$CORE/main/kotlin" ] || { echo "error: $CORE/main/kotlin not found (pass the CarrierPonyAndroid path)"; exit 1; }

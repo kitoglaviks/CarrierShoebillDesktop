@@ -1,5 +1,5 @@
 // DesktopPairing.kt
-// CarrierPony Desktop. Pairing over the relay: publish an offer, accept someone else's, and
+// CarrierShoebill Desktop. Pairing over the relay: publish an offer, accept someone else's, and
 // finish offers of ours that were accepted while nobody was looking. Upstream this lives inside
 // Android's AppModel, which is not vendored, so it is written again here against the same
 // vendored pieces (Invite, PairingSupport, RelayClient, ContactStore) and the same rules:
@@ -52,12 +52,12 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Pairing failures, with the same user-facing copy as the phones. */
 sealed class PairingException(message: String) : Exception(message) {
-    class MalformedInvite : PairingException("That doesn't look like a CarrierPony invite.")
+    class MalformedInvite : PairingException("That doesn't look like a CarrierShoebill invite.")
     class KeyMismatch : PairingException("The key the relay returned doesn't match the invite. Pairing was refused to keep you safe.")
     class OwnInvite : PairingException("That is your own invite.")
     /** A v6 identity met an app from before 4.0, which cannot hold it as a contact. The window
      *  shows the translated pair_peer_needs_update for this one. */
-    class PeerNeedsUpdate : PairingException("This contact is on an older CarrierPony. Ask them to update to version 4.0 or later, then pair again.")
+    class PeerNeedsUpdate : PairingException("This contact is on an older CarrierShoebill. Ask them to update to version 4.0 or later, then pair again.")
 }
 
 /** What came of adding a contact from a public key (DesktopPairing.addContactByKey). The same

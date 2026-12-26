@@ -1,5 +1,5 @@
 // SingleInstance.kt
-// CarrierPony Desktop. D12: one window per data directory.
+// CarrierShoebill Desktop. D12: one window per data directory.
 //
 // A second launch (a Dock click while the app sits in the tray, a second shortcut, a login item
 // firing after a manual start) must not open a second window over the same vault: two processes

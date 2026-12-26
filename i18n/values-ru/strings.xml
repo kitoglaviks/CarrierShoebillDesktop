@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CarrierPony Desktop: desktop-owned strings, Русский.
+  CarrierShoebill Desktop: desktop-owned strings, Русский.
   Same keys as i18n/values/strings.xml; a key missing here reads English. Never add a key
   here that the English file does not declare. Placeholders are java.util.Formatter syntax.
 -->
 <resources>
-    <string name="d_firstrun_title">Добро пожаловать в CarrierPony</string>
+    <string name="d_firstrun_title">Добро пожаловать в CarrierShoebill</string>
     <string name="d_firstrun_body">Придумайте парольную фразу запуска. Она защищает ваши ключи и сообщения на этом компьютере, и вы будете вводить её при каждом запуске приложения. Восстановления нет: если фраза потеряна, данные здесь открыть не удастся.</string>
     <string name="d_launch_passphrase">Парольная фраза запуска</string>
     <string name="d_launch_passphrase_repeat">Повторите парольную фразу</string>
@@ -16,10 +16,10 @@
     <string name="d_restore_one_device">Восстановление переносит эту личность сюда. Пока нет поддержки нескольких устройств, используйте её только на одном устройстве: два устройства с одной личностью забирают запечатанные сообщения друг у друга.</string>
     <string name="d_backup_label">Текст резервной копии</string>
     <string name="d_backup_save_file">Сохранить в файл</string>
-    <string name="d_tray_open">Открыть CarrierPony</string>
+    <string name="d_tray_open">Открыть CarrierShoebill</string>
     <string name="d_tray_lock">Заблокировать</string>
     <string name="d_tray_quit">Выйти</string>
-    <string name="d_tray_tooltip_unread">CarrierPony, непрочитанных: %1$d</string>
+    <string name="d_tray_tooltip_unread">CarrierShoebill, непрочитанных: %1$d</string>
     <string name="d_messages_pick_title">Выберите беседу</string>
     <string name="d_messages_pick_body">Выберите контакт, группу или канал слева или начните новую беседу кнопкой с карандашом.</string>
     <string name="d_account_unnamed">Без имени</string>
@@ -51,13 +51,13 @@
     <string name="d_theme_dark">Тёмная</string>
     <string name="d_settings_language_system">Системный (%1$s)</string>
     <string name="d_settings_language_note">Применяется сразу. Сообщения и имена контактов никогда не переводятся.</string>
-    <string name="d_settings_notifications">Уведомления и блокировка</string>
+    <string name="d_settings_notifications">Окно и блокировка</string>
     <string name="d_settings_notifications_sub">Что делает приложение, пока вы на него не смотрите</string>
     <string name="d_settings_notify">Уведомлять о новых сообщениях</string>
     <string name="d_settings_notify_sender">Показывать отправителя</string>
     <string name="d_settings_notify_sender_sub">Если выключено, имена не попадают в уведомление, которое можно прочитать с другого конца комнаты.</string>
-    <string name="d_settings_close_to_tray">При закрытии окна CarrierPony продолжает работать в трее</string>
-    <string name="d_settings_launch_at_login">Запускать CarrierPony при входе в систему</string>
+    <string name="d_settings_close_to_tray">При закрытии окна CarrierShoebill продолжает работать в трее</string>
+    <string name="d_settings_launch_at_login">Запускать CarrierShoebill при входе в систему</string>
     <string name="d_settings_launch_failed">Не удалось изменить элемент автозапуска.</string>
     <string name="d_settings_launch_unavailable">Запуск при входе доступен в установленном приложении, а не при запуске из среды разработки.</string>
     <string name="d_settings_lock_minutes">Блокировать после минут бездействия</string>
@@ -66,9 +66,9 @@
     <string name="d_settings_downloads_choose">Выбрать…</string>
     <string name="d_settings_open_folder">Открыть папку</string>
     <string name="d_settings_downloads_note">Файлы остаются зашифрованными внутри приложения, пока вы их не сохраните или не откроете.</string>
-    <string name="d_settings_lan_firewall">Включение открывает порт для входящих соединений, поэтому macOS или Windows могут спросить, разрешить ли CarrierPony в брандмауэре.</string>
-    <string name="d_settings_lan_nearby">Устройства CarrierPony рядом</string>
-    <string name="d_settings_relay_note">Новый ретранслятор начнёт действовать при следующем запуске CarrierPony. Обмениваться сообщениями можно только с теми, чьё приложение использует тот же ретранслятор.</string>
+    <string name="d_settings_lan_firewall">Включение открывает порт для входящих соединений, поэтому macOS или Windows могут спросить, разрешить ли CarrierShoebill в брандмауэре.</string>
+    <string name="d_settings_lan_nearby">Устройства CarrierShoebill рядом</string>
+    <string name="d_settings_relay_note">Выберите тот же сервер, что и у собеседников. Изменения применяются сразу.</string>
     <string name="d_settings_updates">Обновления</string>
     <string name="d_updates_idle">Проверка обновлений ещё не выполнялась.</string>
     <string name="d_updates_checking">Проверка…</string>
@@ -85,7 +85,7 @@
     <string name="d_about_repo">Исходный код на GitHub</string>
     <string name="d_about_issues">Сообщить об ошибке</string>
     <string name="d_about_copyright">Copyright 2026 Kevin Stewart. Лицензия Apache 2.0.</string>
-    <string name="d_feedback_subject">CarrierPony для компьютера, отзыв</string>
+    <string name="d_feedback_subject">CarrierShoebill для компьютера, отзыв</string>
     <string name="d_status_open_failed">Не удалось открыть браузер. Адрес скопирован в буфер обмена: %1$s</string>
     <string name="d_err_passphrase_short">Используйте не менее %1$d символов.</string>
     <string name="d_err_passphrase_mismatch">Парольные фразы не совпадают.</string>

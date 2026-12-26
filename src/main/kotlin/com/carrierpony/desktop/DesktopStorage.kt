@@ -1,5 +1,5 @@
 // DesktopStorage.kt
-// CarrierPony Desktop. One unlocked data directory: the vault, the sealed key-value files, and
+// CarrierShoebill Desktop. One unlocked data directory: the vault, the sealed key-value files, and
 // the at-rest codec for everything the vendored stores write (conversations, contacts,
 // attachments).
 //
@@ -49,7 +49,7 @@ class VaultAtRestCodec(private val vault: Vault) : AtRestCodec {
 
     override fun open(name: String, stored: ByteArray): ByteArray {
         require(stored.size > MAGIC.size && stored.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)) {
-            "$name is not a sealed CarrierPony file"
+            "$name is not a sealed CarrierShoebill file"
         }
         return vault.openBytes("file:$name", stored, MAGIC.size)
     }

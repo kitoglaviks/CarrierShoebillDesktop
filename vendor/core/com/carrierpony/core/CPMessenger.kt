@@ -37,6 +37,8 @@
 
 package com.carrierpony.core
 
+import com.pgpony.android.crypto.pqc.*
+
 import org.bouncycastle.bcpg.AEADAlgorithmTags
 import org.bouncycastle.bcpg.ArmoredOutputStream
 import org.bouncycastle.bcpg.BCPGOutputStream
@@ -110,13 +112,20 @@ object CPMessenger {
         passphrase: String? = null
     ): String {
         try {
-            val ring = loadSecretRing(secretKey)
+            val secret = binaryKey(secretKey)
+            if (CompositeKeyFacade.isCompositePrimary(secret)) {
+                val k = CompositeKeyFacade.parse(secret, passphrase?.toCharArray(), true)
+                require(ShoebillKeys.grade(secret, k.fingerprintHex))
+                return CompositeDocumentSigner.signDetachedArmored(k.suite, requireNotNull(k.compositeSecret), k.fingerprint, data)
+            }
+            val ring = loadSecretRing(secret)
+            require(ShoebillKeys.current(ring.publicKey))
             val signingKey = pickSigningSecretKey(ring)
                 ?: throw CPCryptoError.MalformedKey("No signing key in identity")
             val privateKey = unlockPrivateKey(signingKey, passphrase)
 
             val generator = PGPSignatureGenerator(
-                BcPGPContentSignerBuilder(signingKey.publicKey.algorithm, HashAlgorithmTags.SHA256),
+                BcPGPContentSignerBuilder(signingKey.publicKey.algorithm, if (signingKey.publicKey.algorithm in listOf(19,28)) HashAlgorithmTags.SHA512 else HashAlgorithmTags.SHA256),
                 signingKey.publicKey
             )
             generator.init(PGPSignature.BINARY_DOCUMENT, privateKey)
@@ -155,6 +164,13 @@ object CPMessenger {
         signerArmoredPublicKey: String
     ): Boolean {
         return try {
+            val public = CPArmor.dearmor(signerArmoredPublicKey) ?: return false
+            if (CompositeKeyFacade.isCompositePrimary(public)) {
+                val k = CompositeKeyFacade.parse(public)
+                val result = CompositeDocumentVerifier.verifyDetachedArmored(k.compositePublic, armoredSignature, data)
+                return result.valid && result.policyStatus == null && result.signerFingerprint?.contentEquals(k.fingerprint) == true &&
+                    ShoebillKeys.grade(public, k.fingerprintHex)
+            }
             val sigBytes = CPArmor.dearmor(armoredSignature) ?: return false
             val factory = BcPGPObjectFactory(PGPUtil.getDecoderStream(ByteArrayInputStream(sigBytes)))
             val sigList = factory.nextObject() as? PGPSignatureList ?: return false
@@ -167,7 +183,7 @@ object CPMessenger {
             // a producer whose issuer-keyID subpacket the strict lookup won't match
             // would otherwise fail to verify even though the signature is valid.
             val pub = ring.getPublicKey(signature.keyID) ?: ring.publicKey ?: return false
-            if (!CPKeyTrust.isBoundSigner(ring, pub)) return false
+            if (!ShoebillKeys.current(ring.publicKey) || !ShoebillKeys.current(pub) || !CPKeyTrust.isBoundSigner(ring, pub)) return false
             signature.init(BcPGPContentVerifierBuilderProvider(), pub)
             signature.update(data)
             signature.verify()
@@ -191,37 +207,8 @@ object CPMessenger {
         recipientKey: ByteArray
     ): ByteArray {
         try {
-            val ring = loadSecretRing(secretKey)
-            val signingKey = pickSigningSecretKey(ring)
-                ?: throw CPCryptoError.MalformedKey("No signing key in identity")
-            val privateKey = unlockPrivateKey(signingKey, passphrase)
-
-            val recipientRing = loadPublicRing(recipientKey)
-            // A v6 identity's encryption subkey is ML-KEM-768 + X25519 (algorithm
-            // 35), which BouncyCastle does not know. When the recipient has one
-            // it is always used, so the post-quantum part is never left out.
-            val compositeKey = CPCompositeKeys.encryptionSubkey(recipientRing)
-            // The recipient is pinned by their primary key. A subkey that the
-            // primary has not signed is not theirs, whoever handed us the ring.
-            // No fallback to another subkey here: that would be a quiet downgrade.
-            if (compositeKey != null && !CPKeyTrust.isBound(recipientRing, compositeKey)) {
-                throw CPCryptoError.MalformedKey("Recipient's encryption subkey is not signed by their key")
-            }
-            val keyEncryption: org.bouncycastle.openpgp.operator.PGPKeyEncryptionMethodGenerator =
-                if (compositeKey != null) {
-                    CPCompositeMessage.PkeskGenerator(compositeKey)
-                } else {
-                    val classicalKey = findEncryptionKey(recipientRing)
-                        ?: throw CPCryptoError.MalformedKey(
-                            "No encryption subkey for ${CPKeyInfo.bytesToHex(recipientRing.publicKey.fingerprint)}"
-                        )
-                    BcPublicKeyKeyEncryptionMethodGenerator(classicalKey)
-                }
-
-            // Container version by recipient key version: SEIPDv2 (AEAD/OCB)
-            // only when the recipient is v6; SEIPDv1 + MDC for the v4 fleet.
+            val (keyEncryption, recipientIsV6) = ShoebillKeys.recipient(recipientKey)
             val encBuilder = BcPGPDataEncryptorBuilder(SymmetricKeyAlgorithmTags.AES_256)
-            val recipientIsV6 = recipientRing.publicKey.version == 6
             val configured = if (recipientIsV6) {
                 encBuilder
                     .setWithAEAD(AEADAlgorithmTags.OCB, 6)
@@ -239,10 +226,23 @@ object CPMessenger {
             val out = ByteArrayOutputStream()
             val encryptedOut = encryptedGen.open(out, ByteArray(1 shl 16))
 
+            val secret = binaryKey(secretKey)
+            if (CompositeKeyFacade.isCompositePrimary(secret)) {
+                val k = CompositeKeyFacade.parse(secret, passphrase?.toCharArray(), true)
+                require(ShoebillKeys.grade(secret, k.fingerprintHex))
+                encryptedOut.write(CompositeDocumentSigner.signInline(k.suite, requireNotNull(k.compositeSecret), k.fingerprint, plaintext))
+                encryptedOut.close()
+                encryptedGen.close()
+                return out.toByteArray()
+            }
+            val ring = loadSecretRing(secret)
+            require(ShoebillKeys.current(ring.publicKey))
+            val signingKey = pickSigningSecretKey(ring) ?: throw CPCryptoError.MalformedKey("No signing key")
+            val privateKey = unlockPrivateKey(signingKey, passphrase)
             // One-pass signature header. No compression layer — see the wire
             // format notes at the top of this file.
             val sigGen = PGPSignatureGenerator(
-                BcPGPContentSignerBuilder(signingKey.publicKey.algorithm, HashAlgorithmTags.SHA256),
+                BcPGPContentSignerBuilder(signingKey.publicKey.algorithm, if (signingKey.publicKey.algorithm in listOf(19,28)) HashAlgorithmTags.SHA512 else HashAlgorithmTags.SHA256),
                 signingKey.publicKey
             )
             sigGen.init(PGPSignature.BINARY_DOCUMENT, privateKey)
@@ -295,11 +295,10 @@ object CPMessenger {
         senderPublicKey: (String) -> ByteArray?
     ): CPVerifiedMessage {
         try {
-            val ring = loadSecretRing(secretKey)
-            val opened = openEnvelope(message, ring, passphrase)
+            val opened = openEnvelope(message, binaryKey(secretKey), passphrase)
             val encryptedData = opened.integrity
             val clearStream = opened.stream
-            val contents = readSignedContents(clearStream)
+            val packets = readToEnd(clearStream, 64 * 1024 * 1024)
 
             // INTEGRITY GATE — after the plaintext stream is fully consumed.
             // Legacy unprotected packets are rejected outright; SEIPDv1's MDC
@@ -317,6 +316,19 @@ object CPMessenger {
                 )
             }
 
+            if (CompositeDocumentVerifier.isCompositeInline(packets)) {
+                val fp = CompositeDocumentVerifier.claimedSignerOfInline(packets)
+                    ?: throw CPCryptoError.NoValidSignature("Missing issuer")
+                val pub = senderPublicKey(fp)?.let(ShoebillKeys::raw)
+                    ?: throw CPCryptoError.NoValidSignature("Unknown sender $fp")
+                val k = CompositeKeyFacade.parse(pub)
+                val verified = CompositeDocumentVerifier.verifyInline(k.compositePublic, packets)
+                if (!verified.valid || verified.policyStatus != null || !fp.equals(k.fingerprintHex, true) ||
+                    !ShoebillKeys.grade(pub, fp, verified.createdMs ?: System.currentTimeMillis()))
+                    throw CPCryptoError.NoValidSignature("Invalid composite signature")
+                return CPVerifiedMessage(fp.uppercase(), requireNotNull(verified.content))
+            }
+            val contents = readSignedContents(ByteArrayInputStream(packets))
             val signature = contents.signature
                 ?: throw CPCryptoError.NoValidSignature("Message carries no signature")
             val claimedFingerprint = signature.hashedSubPackets?.issuerFingerprint
@@ -368,11 +380,10 @@ object CPMessenger {
         passphrase: String? = null
     ): ByteArray {
         try {
-            val ring = loadSecretRing(secretKey)
-            val opened = openEnvelope(message, ring, passphrase)
+            val opened = openEnvelope(message, binaryKey(secretKey), passphrase)
             val encryptedData = opened.integrity
             val clearStream = opened.stream
-            val contents = readSignedContents(clearStream)
+            val packets = readToEnd(clearStream, 64 * 1024 * 1024)
 
             val isProtected = encryptedData.isIntegrityProtected
             val intact = isProtected && try {
@@ -387,7 +398,8 @@ object CPMessenger {
                 )
             }
 
-            return contents.literal
+            if (CompositeDocumentVerifier.isCompositeInline(packets)) return requireNotNull(CompositeDocumentVerifier.inlineContent(packets))
+            return readSignedContents(ByteArrayInputStream(packets)).literal
         } catch (e: CPCryptoError) {
             throw e
         } catch (e: Exception) {
@@ -406,7 +418,19 @@ object CPMessenger {
      * reader throws on that session-key packet; everything else goes through
      * BouncyCastle as before.
      */
-    private fun openEnvelope(message: ByteArray, ring: PGPSecretKeyRing, passphrase: String?): OpenedEnvelope {
+    private fun openEnvelope(message: ByteArray, raw: ByteArray, passphrase: String?): OpenedEnvelope {
+        if (CompositeKeyFacade.isCompositePrimary(raw) || CompositeKeyFacade.hasV4Algo35Subkey(raw)) {
+            val res = CompositeDecryptor.tryDecrypt(message, emptyList(), passphrase, listOf(raw))
+                ?: throw CPCryptoError.DecryptionFailed("No matching encryption key")
+            return OpenedEnvelope(res.stream, res.integrity)
+        }
+        val ring = loadSecretRing(raw)
+        if (ring.secretKeys.asSequence().any { it.publicKey.algorithm == 36 }) {
+            CompositeDecryptor.tryDecrypt(message, listOf(ring), passphrase)?.let { return OpenedEnvelope(it.stream, it.integrity) }
+        }
+        if (ring.secretKeys.asSequence().any { it.publicKey.algorithm == 8 }) {
+            CompositeLibrePGPDecryptor.tryDecrypt(message, listOf(ring), passphrase)?.let { return OpenedEnvelope(it.stream, it.integrity) }
+        }
         CPCompositeMessage.open(message, ring, passphrase)?.let { return OpenedEnvelope(it.stream, it.integrity) }
 
         val factory = BcPGPObjectFactory(PGPUtil.getDecoderStream(ByteArrayInputStream(message)))
@@ -510,7 +534,7 @@ object CPMessenger {
 
     internal fun loadSecretRing(secretKey: ByteArray): PGPSecretKeyRing {
         return try {
-            PGPSecretKeyRing(ByteArrayInputStream(binaryKey(secretKey)), BcKeyFingerprintCalculator())
+            PGPSecretKeyRing(ByteArrayInputStream(binaryKey(secretKey).let { CompositeKeyFacade.v4Algo35BaseBytes(it) ?: it }), BcKeyFingerprintCalculator())
         } catch (e: Exception) {
             throw CPCryptoError.MalformedKey("Secret key did not parse: ${e.message}")
         }
@@ -518,7 +542,7 @@ object CPMessenger {
 
     internal fun loadPublicRing(publicKey: ByteArray): PGPPublicKeyRing {
         return try {
-            PGPPublicKeyRing(ByteArrayInputStream(binaryKey(publicKey)), BcKeyFingerprintCalculator())
+            PGPPublicKeyRing(ByteArrayInputStream(binaryKey(publicKey).let { CompositeKeyFacade.v4Algo35BaseBytes(it) ?: it }), BcKeyFingerprintCalculator())
         } catch (e: Exception) {
             throw CPCryptoError.MalformedKey("Public key did not parse: ${e.message}")
         }

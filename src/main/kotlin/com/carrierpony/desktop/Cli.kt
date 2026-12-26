@@ -1,5 +1,5 @@
 // Cli.kt
-// CarrierPony Desktop. The `carrierpony` command line: the same vault, accounts and messaging
+// CarrierShoebill Desktop. The `carrierpony` command line: the same vault, accounts and messaging
 // stack the window uses, driven from a terminal. It exists for scripts, and it is also how the
 // stack gets exercised against the real relay and real phones before there is a window.
 //

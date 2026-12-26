@@ -27,7 +27,11 @@ data class Manifest(
     val expiresAt: Long,
     val parts: List<Part>,
     val groupID: String? = null,
-    val epoch: Int? = null
+    val epoch: Int? = null,
+    val replyTo: String? = null,
+    val reactionTo: String? = null,
+    val emoji: String? = null,
+    val revision: Long = 0
 ) {
 
     data class Part(
@@ -36,6 +40,12 @@ data class Manifest(
         val filename: String? = null,
         val size: Long? = null
     )
+
+    fun validSizes(): Boolean {
+        val blobs = parts.filter { it.kind == "blob" }
+        return blobs.size <= 64 && blobs.all { (it.size ?: 0L) in 1L..1073741824L } &&
+            blobs.sumOf { it.size ?: 0L } <= 1073741824L
+    }
 
     fun encoded(): ByteArray {
         val json = JSONObject()
@@ -46,6 +56,12 @@ data class Manifest(
         if (to != null) json.put("to", to)
         if (groupID != null) json.put("group_id", groupID)
         if (epoch != null) json.put("epoch", epoch)
+        replyTo?.let { json.put("reply_to", it) }
+        reactionTo?.let {
+            json.put("reaction_to", it)
+            json.put("emoji", requireNotNull(emoji))
+            json.put("revision", revision)
+        }
         json.put("sent_at", sentAt)
         json.put("expires_at", expiresAt)
         val partsArray = JSONArray()
@@ -85,6 +101,10 @@ data class Manifest(
                 sentAt = json.getLong("sent_at"),
                 expiresAt = json.getLong("expires_at"),
                 parts = parts,
+                replyTo = json.optString("reply_to").takeIf { it.length in 1..128 },
+                reactionTo = if (json.has("reaction_to")) json.getString("reaction_to") else null,
+                emoji = if (json.has("emoji")) json.getString("emoji") else null,
+                revision = json.optLong("revision", 0L),
                 groupID = if (json.has("group_id")) json.getString("group_id") else null,
                 epoch = if (json.has("epoch")) json.getInt("epoch") else null
             )

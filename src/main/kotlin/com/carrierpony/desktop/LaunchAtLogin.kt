@@ -1,5 +1,5 @@
 // LaunchAtLogin.kt
-// CarrierPony Desktop. Start the app when the user logs in, the way each OS expects:
+// CarrierShoebill Desktop. Start the app when the user logs in, the way each OS expects:
 // a LaunchAgent plist on macOS, an XDG autostart entry on Linux, a HKCU Run value on Windows.
 // The entry launches the installed app, so it is only offered when running from a packaged
 // install (jpackage sets `jpackage.app-path`); under `gradlew run` there is nothing to point at.
@@ -24,12 +24,12 @@ class LaunchAtLogin(
 ) {
     val isSupported: Boolean get() = appPath != null && (os.contains("mac") || os.contains("win") || os.contains("nux"))
 
-    private val plist: Path get() = home.resolve("Library/LaunchAgents/com.carrierpony.desktop.plist")
-    private val xdg: Path get() = (xdgConfigHome?.takeIf { it.isNotBlank() }?.let { Paths.get(it) } ?: home.resolve(".config")).resolve("autostart/carrierpony.desktop")
+    private val plist: Path get() = home.resolve("Library/LaunchAgents/com.carriershoebill.desktop.plist")
+    private val xdg: Path get() = (xdgConfigHome?.takeIf { it.isNotBlank() }?.let { Paths.get(it) } ?: home.resolve(".config")).resolve("autostart/carriershoebill.desktop")
 
     fun isEnabled(): Boolean = when {
         os.contains("mac") -> Files.isRegularFile(plist)
-        os.contains("win") -> runRegistry(listOf("query", RUN_KEY, "/v", "CarrierPony")) == 0
+        os.contains("win") -> runRegistry(listOf("query", RUN_KEY, "/v", "CarrierShoebill")) == 0
         else -> Files.isRegularFile(xdg)
     }
 
@@ -46,8 +46,8 @@ class LaunchAtLogin(
                     true
                 }
                 os.contains("win") -> {
-                    if (on) runRegistry(listOf("add", RUN_KEY, "/v", "CarrierPony", "/t", "REG_SZ", "/d", "\"$exe\" --hidden", "/f")) == 0
-                    else runRegistry(listOf("delete", RUN_KEY, "/v", "CarrierPony", "/f")) == 0
+                    if (on) runRegistry(listOf("add", RUN_KEY, "/v", "CarrierShoebill", "/t", "REG_SZ", "/d", "\"$exe\" --hidden", "/f")) == 0
+                    else runRegistry(listOf("delete", RUN_KEY, "/v", "CarrierShoebill", "/f")) == 0
                 }
                 else -> {
                     if (on) {
@@ -70,7 +70,7 @@ class LaunchAtLogin(
             |<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
             |<plist version="1.0">
             |<dict>
-            |    <key>Label</key><string>com.carrierpony.desktop</string>
+            |    <key>Label</key><string>com.carriershoebill.desktop</string>
             |    <key>ProgramArguments</key>
             |    <array><string>${escapeXml(exe)}</string><string>--hidden</string></array>
             |    <key>RunAtLoad</key><true/>
@@ -81,7 +81,7 @@ class LaunchAtLogin(
         fun linuxDesktop(exe: String): String = """
             |[Desktop Entry]
             |Type=Application
-            |Name=CarrierPony
+            |Name=CarrierShoebill
             |Exec="$exe" --hidden
             |X-GNOME-Autostart-enabled=true
             |""".trimMargin()

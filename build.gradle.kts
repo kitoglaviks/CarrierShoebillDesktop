@@ -92,13 +92,13 @@ compose.desktop {
         mainClass = "com.carrierpony.desktop.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Msi)
-            packageName = "CarrierPony"
+            packageName = "CarrierShoebill"
             packageVersion = "1.1.0"
             description = "Private OpenPGP messenger and file transfer for the desktop"
-            vendor = "NorseHorse"
+            vendor = "CarrierShoebill contributors"
             copyright = "Copyright 2026 Kevin Stewart"
             macOS {
-                bundleID = "com.carrierpony.desktop"
+                bundleID = "com.carriershoebill.desktop"
                 appCategory = "public.app-category.social-networking"
                 minimumSystemVersion = "11.0"
                 iconFile.set(project.file("packaging/carrierpony.icns"))
@@ -114,17 +114,17 @@ compose.desktop {
                 }
             }
             linux {
-                packageName = "carrierpony"                            // lowercase for the .deb package id
+                packageName = "carriershoebill"                            // lowercase for the .deb package id
                 iconFile.set(project.file("packaging/carrierpony.png"))
             }
             windows {
                 iconFile.set(project.file("packaging/carrierpony.ico"))
                 menu = true
-                menuGroup = "CarrierPony"
+                menuGroup = "CarrierShoebill"
                 shortcut = true
                 dirChooser = true
                 // Fixed identity so each new .msi upgrades the previous install in place.
-                upgradeUuid = "0dde687a-fb69-485f-87db-7e44661a1581"
+                upgradeUuid = "fb3b742d-d166-4df7-ab89-50066d97a86f"
             }
         }
     }
@@ -161,7 +161,7 @@ tasks.matching { it.name == "packageMsi" }.configureEach {
         @Suppress("UNCHECKED_CAST")
         (free as ListProperty<String>).addAll(
             "--add-launcher",
-            "carrierpony-cli=" + project.file("packaging/carrierpony-cli.properties").absolutePath.replace('\\', '/')
+            "carriershoebill-cli=" + project.file("packaging/carrierpony-cli.properties").absolutePath.replace('\\', '/')
         )
     }
 }

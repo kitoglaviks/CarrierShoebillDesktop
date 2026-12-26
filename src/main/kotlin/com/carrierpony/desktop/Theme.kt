@@ -1,5 +1,5 @@
 // Theme.kt
-// CarrierPony Desktop. D11: the two colour schemes and the System / Light / Dark switch.
+// CarrierShoebill Desktop. D11: the two colour schemes and the System / Light / Dark switch.
 //
 // The palette is the app icon's: gold, coral and red on the gradient, and the horse's coral as
 // the one flat accent. Android's ui/theme/Color.kt and iOS CPTheme sample the same hex values,
@@ -78,13 +78,13 @@ fun isDarkScheme(): Boolean = MaterialTheme.colorScheme.background == CarrierPon
 
 // The icon palette, exact hex from CarrierPony-AppIcon-1024.
 
-val CPGold = Color(0xFFEBC289)
-val CPCoral = Color(0xFFF28B80)
-val CPRed = Color(0xFFF1667B)
+val CPGold = Color(0xFFD2D2D2)
+val CPCoral = Color(0xFF878787)
+val CPRed = Color(0xFF383838)
 
-val CPAccent = Color(0xFFEC6755)
-val CPAccentLite = Color(0xFFEF8055)
-val CPAccentDeep = Color(0xFFF15056)
+val CPAccent = Color(0xFF606060)
+val CPAccentLite = Color(0xFF737373)
+val CPAccentDeep = Color(0xFF333333)
 
 val CarrierPonyDarkColorScheme: ColorScheme = darkColorScheme(
     primary = CPAccent,
@@ -93,8 +93,8 @@ val CarrierPonyDarkColorScheme: ColorScheme = darkColorScheme(
     onPrimaryContainer = Color.White,
     secondary = CPAccentLite,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFF3A2320),
-    onSecondaryContainer = Color(0xFFFFD9D3),
+    secondaryContainer = Color(0xFF353535),
+    onSecondaryContainer = Color(0xFFEAEAEA),
     tertiary = CPAccentDeep,
     background = Color(0xFF000000),
     onBackground = Color.White,

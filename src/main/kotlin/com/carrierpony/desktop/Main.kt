@@ -1,5 +1,5 @@
 // Main.kt
-// CarrierPony Desktop. One binary, two faces (PGPony / RelayPony pattern): a bare launch (or
+// CarrierShoebill Desktop. One binary, two faces (PGPony / RelayPony pattern): a bare launch (or
 // `gui`) opens the graphical app; a CLI verb runs in-process and exits. The meta verbs are
 // handled here; the messaging verbs belong to Cli, and Cli.VERBS is the single list both the
 // gate below and Cli's own dispatch are checked against (CliTest), so a verb cannot be wired
@@ -28,7 +28,7 @@ fun main(args: Array<String>) {
 
     when (first) {
         "selftest" -> exitProcess(SelfTest.run())
-        "version", "--version" -> { println("CarrierPony Desktop ${AppVersion.VERSION}"); return }
+        "version", "--version" -> { println("CarrierShoebill Desktop ${AppVersion.VERSION}"); return }
         "help", "--help", "-h" -> { usage(); return }
         in MESSAGING_VERBS -> {
             // CLI output is scriptable and stays English whatever language the window is set to.

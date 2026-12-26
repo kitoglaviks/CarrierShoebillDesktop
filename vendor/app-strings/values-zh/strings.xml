@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CarrierPony</string>
-    <string name="lock_title">CarrierPony 已锁定</string>
+    <string name="app_name">CarrierShoebill</string>
+    <string name="lock_title">CarrierShoebill 已锁定</string>
     <string name="lock_body">使用指纹、面容或设备凭据解锁。</string>
     <string name="lock_unlock">解锁</string>
     <string name="lock_dropped_title">未保存任何内容</string>
-    <string name="lock_dropped_body">系统对话框打开超过两分钟，因此应用锁已启用，CarrierPony 没有使用你选择的内容。未保存或附加任何内容。请重试。</string>
+    <string name="lock_dropped_body">系统对话框打开超过两分钟，因此应用锁已启用，CarrierShoebill 没有使用你选择的内容。未保存或附加任何内容。请重试。</string>
     <string name="common_cancel">取消</string>
     <string name="common_done">完成</string>
     <string name="common_back">返回</string>
@@ -122,7 +122,7 @@
     <string name="backup_share_failed">无法分享文件。请尝试复制。</string>
     <string name="backup_share_chooser">分享备份</string>
     <string name="restore_title">导入备份</string>
-    <string name="restore_body">粘贴加密的 CarrierPony 备份并输入其口令，即可在本设备上恢复你的身份。</string>
+    <string name="restore_body">粘贴加密的 CarrierShoebill 备份并输入其口令，即可在本设备上恢复你的身份。</string>
     <string name="restore_button">恢复</string>
     <string name="restore_failed">无法恢复。请检查备份文本和口令。</string>
     <string name="import_title">导入密钥</string>
@@ -134,7 +134,7 @@
     <string name="import_replaces">导入会替换本设备上的当前身份。如果仍需要，请先备份。</string>
     <string name="import_file_unreadable">无法将该文件读取为文本密钥。</string>
     <string name="import_failed">导入失败。</string>
-    <string name="report_intro">你的举报会发送给 CarrierPony 的开发者审核。由于消息是端到端加密的，只有你在下方填写的内容会被分享。</string>
+    <string name="report_intro">你的举报会发送给 CarrierShoebill 的开发者审核。由于消息是端到端加密的，只有你在下方填写的内容会被分享。</string>
     <string name="report_reason">原因</string>
     <string name="report_spam">垃圾信息</string>
     <string name="report_harassment">骚扰或辱骂</string>
@@ -163,8 +163,8 @@
     <string name="pair_enter_invite">输入邀请</string>
     <string name="pair_hub_hint">当面配对时，扫一次即可让两台手机互相配对。远程邀请会立即建立连接；之后请核对安全码，将联系人标记为已验证。</string>
     <string name="pair_pairing">正在配对…</string>
-    <string name="pair_bad_qr">这个二维码不是有效的 CarrierPony 码，或其指纹与密钥不匹配。</string>
-    <string name="pair_scan_prompt">扫描 CarrierPony 二维码</string>
+    <string name="pair_bad_qr">这个二维码不是有效的 CarrierShoebill 码，或其指纹与密钥不匹配。</string>
+    <string name="pair_scan_prompt">扫描 CarrierShoebill 二维码</string>
     <string name="pair_your_code_cd">你的配对二维码</string>
     <string name="pair_preparing">正在准备你的二维码…</string>
     <string name="pair_your_fingerprint">你的指纹</string>
@@ -181,12 +181,12 @@
     <string name="pair_demo_needs_identity">请先创建身份，然后再试演示码。</string>
     <string name="pair_couldnt_pair_invite">配对失败。请检查邀请和网络连接。</string>
     <string name="pair_couldnt_pair">配对失败。请检查网络后重试。</string>
-    <string name="pair_peer_needs_update">此联系人使用的是旧版 CarrierPony。请让对方更新到 4.0 或更高版本，然后重新配对。</string>
-    <string name="pair_needs_4_0_note">对方需要 CarrierPony 4.0 或更高版本才能使用此码。</string>
+    <string name="pair_peer_needs_update">此联系人使用的是旧版 CarrierShoebill。请让对方更新到 4.0 或更高版本，然后重新配对。</string>
+    <string name="pair_needs_4_0_note">对方需要 CarrierShoebill 4.0 或更高版本才能使用此码。</string>
     <string name="pair_add_by_key">通过公钥添加</string>
     <string name="pair_add_by_key_title">通过公钥添加</string>
-    <string name="pair_key_intro">粘贴对方的 CarrierPony 公钥，或从文件打开。对方会收到一条请求，可将你也添加为联系人。</string>
-    <string name="pair_key_needs_4_0_note">对方需要 CarrierPony 4.0 或更高版本才能看到你的请求。</string>
+    <string name="pair_key_intro">粘贴对方的 CarrierShoebill 公钥，或从文件打开。对方会收到一条请求，可将你也添加为联系人。</string>
+    <string name="pair_key_needs_4_0_note">对方需要 CarrierShoebill 4.0 或更高版本才能看到你的请求。</string>
     <string name="pair_key_open_file">打开文件</string>
     <string name="pair_key_pick_app">从密钥应用中选择</string>
     <string name="pair_key_pgpony_note">从 PGPony 中选择需要 PGPony 4.8.1 或更高版本。</string>
@@ -194,10 +194,10 @@
     <string name="pair_key_add">添加联系人</string>
     <string name="pair_key_err_secret">这是私钥。绝不要把私钥交给任何人。请向对方索取对方的公钥。</string>
     <string name="pair_key_err_not_key">这看起来不是公钥。</string>
-    <string name="pair_key_err_unsupported">CarrierPony 无法使用这种密钥。请向对方索取其 CarrierPony 应用中的公钥。</string>
+    <string name="pair_key_err_unsupported">CarrierShoebill 无法使用这种密钥。请向对方索取其 CarrierShoebill 应用中的公钥。</string>
     <string name="pair_key_err_own">这是你自己的密钥。</string>
     <string name="pair_key_err_already">%1$s 已在你的联系人中。</string>
-    <string name="pair_key_err_not_on_relay">你使用的中继上没有人使用此密钥。请确认对方已用此密钥设置 CarrierPony。</string>
+    <string name="pair_key_err_not_on_relay">你使用的中继上没有人使用此密钥。请确认对方已用此密钥设置 CarrierShoebill。</string>
     <string name="pair_key_err_send">无法发送请求。请检查网络后重试。</string>
     <string name="pair_key_err_file">无法读取该文件。</string>
     <string name="pair_sub_request_sent">请求已发送。你现在就可以给对方发消息，对方接受后就能看到。在你核对安全码之前，此联系人未验证。</string>
@@ -252,21 +252,21 @@
     <string name="onb_connect_body">现在就通过交换邀请与朋友配对，或随时在应用内进行。</string>
     <string name="onb_pair_now">立即配对</string>
     <string name="onb_done_title">一切就绪</string>
-    <string name="onb_done_body">你的身份已在本设备上准备就绪。欢迎使用 CarrierPony。</string>
-    <string name="onb_enter">进入 CarrierPony</string>
+    <string name="onb_done_body">你的身份已在本设备上准备就绪。欢迎使用 CarrierShoebill。</string>
+    <string name="onb_enter">进入 CarrierShoebill</string>
     <string name="settings_legal">法律信息</string>
     <string name="settings_privacy_policy">隐私政策</string>
     <string name="settings_terms">服务条款</string>
-    <string name="exit_q">退出 CarrierPony？</string>
+    <string name="exit_q">退出 CarrierShoebill？</string>
     <string name="exit_body">确定要关闭应用吗？</string>
     <string name="exit_confirm">退出</string>
     <string name="settings_support">支持</string>
     <string name="settings_send_feedback">发送反馈</string>
-    <string name="feedback_subject">CarrierPony Android 版反馈</string>
+    <string name="feedback_subject">CarrierShoebill Android 版反馈</string>
     <string name="edu_title">加密的工作原理</string>
-    <string name="edu_intro">CarrierPony 使用久经考验的加密标准 OpenPGP 保护每条消息和每个文件。下面用通俗的语言说明这对你意味着什么。</string>
+    <string name="edu_intro">CarrierShoebill 使用久经考验的加密标准 OpenPGP 保护每条消息和每个文件。下面用通俗的语言说明这对你意味着什么。</string>
     <string name="edu_keys_title">你的密钥</string>
-    <string name="edu_keys_body">设置 CarrierPony 时，你的设备会创建一对密钥：配对时共享的公钥，以及从不离开设备的私钥。任何人都可以用你的公钥封装消息，但只有你的私钥才能打开它。</string>
+    <string name="edu_keys_body">设置 CarrierShoebill 时，你的设备会创建一对密钥：配对时共享的公钥，以及从不离开设备的私钥。任何人都可以用你的公钥封装消息，但只有你的私钥才能打开它。</string>
     <string name="edu_e2e_title">始终端到端</string>
     <string name="edu_e2e_body">消息和文件在发送前就在你的设备上加密，只有在联系人的设备上才会解密。中间的中继只转发密封的信封，无法读取内容——我们也无法读取。</string>
     <string name="edu_verify_title">验证联系人</string>
@@ -274,7 +274,7 @@
     <string name="edu_practices_title">好习惯</string>
     <string name="edu_practices_body">保持应用锁开启。备份你的身份，并把口令保存在安全的地方。验证你的联系人，只通过可信渠道分享邀请。如果设备丢失，请从备份恢复并重新配对。</string>
     <string name="edu_more_title">想深入了解？</string>
-    <string name="edu_more_body">CarrierPony 的加密技术基于开源的 PGPonyCore——任何人都可以检查加密的具体实现。</string>
+    <string name="edu_more_body">CarrierShoebill 的加密技术基于开源的 PGPonyCore——任何人都可以检查加密的具体实现。</string>
     <string name="push_channel_name">消息</string>
     <string name="push_channel_desc">新的加密消息</string>
     <string name="push_body">你有一条新消息。</string>
@@ -304,9 +304,9 @@
     <string name="export_encrypt">使用密码短语加密</string>
     <string name="export_passphrase">密码短语</string>
     <string name="export_confirm">确认密码短语</string>
-    <string name="export_encrypt_note">该文件用您的密码短语封存，采用与身份备份相同的加密方式，可在 CarrierPony 或任何 OpenPGP 工具中打开。没有密码短语就无法读取，请妥善保管。</string>
+    <string name="export_encrypt_note">该文件用您的密码短语封存，采用与身份备份相同的加密方式，可在 CarrierShoebill 或任何 OpenPGP 工具中打开。没有密码短语就无法读取，请妥善保管。</string>
     <string name="export_plaintext_warning">该文件以未加密的纯文本形式写入。任何拿到它的人都能读取整段对话。</string>
-    <string name="export_expiry_warning">CarrierPony 中的消息会自动过期，但导出的副本不会，因此它会在消失时间之后仍然存在。附件仅按名称列出，不包含其内容。</string>
+    <string name="export_expiry_warning">CarrierShoebill 中的消息会自动过期，但导出的副本不会，因此它会在消失时间之后仍然存在。附件仅按名称列出，不包含其内容。</string>
     <string name="export_action">导出</string>
     <string name="export_need_passphrase">请输入密码短语以加密导出文件。</string>
     <string name="export_passphrase_mismatch">两次输入的密码短语不一致。</string>
@@ -324,8 +324,8 @@
     <string name="group_rename">重命名群组</string>
     <string name="group_add_members">添加成员</string>
     <string name="group_needs_update_title">需要先更新</string>
-    <string name="group_needs_update_body">此群组将包含使用 4.0 新身份的人，而旧版 CarrierPony 无法识别这种身份。请让这些人更新到 4.0 或更高版本：%1$s。如果他们已经更新，请等他们上线后重试。</string>
-    <string name="channel_needs_update">此频道的管理员使用的是旧版 CarrierPony。请让对方更新到 4.0 或更高版本，然后重新订阅。</string>
+    <string name="group_needs_update_body">此群组将包含使用 4.0 新身份的人，而旧版 CarrierShoebill 无法识别这种身份。请让这些人更新到 4.0 或更高版本：%1$s。如果他们已经更新，请等他们上线后重试。</string>
+    <string name="channel_needs_update">此频道的管理员使用的是旧版 CarrierShoebill。请让对方更新到 4.0 或更高版本，然后重新订阅。</string>
     <string name="group_admin">管理员</string>
     <string name="group_remove">移除</string>
     <string name="group_add">添加</string>
@@ -340,20 +340,20 @@
     <string name="settings_relay">中继</string>
     <string name="relay_server">中继服务器</string>
     <string name="relay_custom">自定义</string>
-    <string name="relay_default">默认</string>
+    <string name="relay_default">Not configured</string>
     <string name="relay_current">当前中继</string>
     <string name="relay_custom_section">自定义中继</string>
     <string name="relay_test">测试连接</string>
     <string name="relay_reachable">中继可访问且支持该协议</string>
     <string name="relay_bad_url">请输入有效的 https:// 地址</string>
     <string name="relay_unreachable">无法连接：%1$s</string>
-    <string name="relay_footer">必须是 https 地址。你只能与应用指向同一中继的人收发消息，因此请在配对前切换，或在切换后重新配对。自托管中继无法发送推送通知，因此你将在 CarrierPony 打开时收到消息。</string>
+    <string name="relay_footer">必须是 https 地址。你只能与应用指向同一中继的人收发消息，因此请在配对前切换，或在切换后重新配对。自托管中继无法发送推送通知，因此你将在 CarrierShoebill 打开时收到消息。</string>
     <string name="relay_use">使用此中继</string>
-    <string name="relay_reset">重置为 CarrierPony 中继</string>
+    <string name="relay_reset">Clear relay address</string>
     <string name="relay_use_q">使用此中继？</string>
-    <string name="relay_switch_body">请退出并重新打开 CarrierPony 以连接到新的中继。你的身份会保留在本设备上，但你需要在新中继上与联系人重新配对。</string>
+    <string name="relay_switch_body">请退出并重新打开 CarrierShoebill 以连接到新的中继。你的身份会保留在本设备上，但你需要在新中继上与联系人重新配对。</string>
     <string name="relay_saved">已保存中继</string>
-    <string name="relay_saved_body">请退出并重新打开 CarrierPony 以使更改生效。</string>
+    <string name="relay_saved_body">请退出并重新打开 CarrierShoebill 以使更改生效。</string>
 
     <!-- Relay setup during onboarding -->
     <string name="relay_onb_use">使用自定义中继</string>
@@ -367,8 +367,8 @@
 
     <!-- Push gateway opt-in -->
     <string name="relay_push_header">推送通知</string>
-    <string name="relay_push_toggle">使用 CarrierPony 推送服务</string>
-    <string name="relay_push_notice">自托管中继无法发送推送通知。开启此项可改为通过 CarrierPony 推送服务来唤醒。它只会收到有消息等待的信号，绝不会收到发件人或消息内容。关闭时，你将在应用打开时收到消息。</string>
+    <string name="relay_push_toggle">使用 CarrierShoebill 推送服务</string>
+    <string name="relay_push_notice">自托管中继无法发送推送通知。开启此项可改为通过 CarrierShoebill 推送服务来唤醒。它只会收到有消息等待的信号，绝不会收到发件人或消息内容。关闭时，你将在应用打开时收到消息。</string>
     <string name="settings_account_sub">个人资料、配对、备份、应用锁</string>
     <string name="settings_relay_sub">选择或自建你的中继</string>
     <string name="settings_more_from">更多来自 NorseHorse</string>
@@ -384,7 +384,7 @@
     <string name="settings_sub_stegpony">在照片中隐藏消息</string>
     <string name="settings_pony_family">查看完整的 Pony 系列</string>
     <string name="settings_pony_family_sub">所有 NorseHorse 应用集于一处</string>
-    <string name="settings_source_repo">GitHub 上的 CarrierPony</string>
+    <string name="settings_source_repo">GitHub 上的 CarrierShoebill</string>
     <string name="settings_source_core">可审计的加密核心</string>
     <string name="chat_sealed">已封装</string>
     <string name="chat_standard">标准</string>
@@ -402,7 +402,7 @@
     <string name="accounts_add_limit">各账户在本设备上分开保存各自的消息和联系人，但无法向中继隐藏两者来自同一设备和同一网络，因此监视中继的人仍可能看出它们是关联的。</string>
     <string name="accounts_continue">继续</string>
     <string name="settings_lan_title">局域网</string>
-    <string name="settings_lan_sub">附近的 CarrierPony 设备</string>
+    <string name="settings_lan_sub">附近的 CarrierShoebill 设备</string>
     <string name="settings_lan_direct">在此网络直连</string>
     <string name="settings_lan_reachable">可直接送达的联系人</string>
     <string name="settings_lan_direct_sub">在此 Wi-Fi 上不经中继直接联系对方。这会把你设备的本地 IP 告知你直接发送的联系人。关闭后一切都走中继。</string>
@@ -468,12 +468,12 @@
     <string name="notif_heading_mode">通知方式</string>
     <string name="notif_mode_fcm">新消息通过 Google 的 Firebase Cloud Messaging 推送送达。Google 能看到有内容到达，但绝不会知道发送者是谁或内容是什么。</string>
     <string name="notif_mode_up">新消息一经发送，就会通过 %1$s 推送送达。</string>
-    <string name="notif_mode_pending">正在等待 %1$s 完成设置。在此之前，CarrierPony 会在后台检查新消息。</string>
-    <string name="notif_mode_check">应用关闭期间，CarrierPony 大约每 15 分钟检查一次新消息。Android 可能会为了省电而延长这一间隔，因此通知可能会在消息到达一段时间后才出现。</string>
+    <string name="notif_mode_pending">正在等待 %1$s 完成设置。在此之前，CarrierShoebill 会在后台检查新消息。</string>
+    <string name="notif_mode_check">应用关闭期间，CarrierShoebill 大约每 15 分钟检查一次新消息。Android 可能会为了省电而延长这一间隔，因此通知可能会在消息到达一段时间后才出现。</string>
     <string name="notif_heading_service">推送服务</string>
     <string name="notif_option_none">无，在后台检查</string>
     <string name="notif_none_installed">未安装 UnifiedPush 分发器。请安装一个（例如 Sunup 或 ntfy），以便在消息到达时收到通知。</string>
-    <string name="notif_gateway_needed">你的中继本身无法发送推送通知。要配合它使用 UnifiedPush，请在“中继”设置中开启“推送通知”。在此之前，CarrierPony 会在后台检查。</string>
+    <string name="notif_gateway_needed">你的中继本身无法发送推送通知。要配合它使用 UnifiedPush，请在“中继”设置中开启“推送通知”。在此之前，CarrierShoebill 会在后台检查。</string>
     <string name="notif_privacy_up">UnifiedPush 服务器会知道本设备何时收到消息，但绝不会知道发送者是谁或内容是什么。自行运行服务器可以让这些信息只留在你手中。</string>
     <string name="notif_system_settings">系统通知设置</string>
 

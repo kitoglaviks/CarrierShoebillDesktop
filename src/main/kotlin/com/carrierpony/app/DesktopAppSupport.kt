@@ -18,16 +18,18 @@ import java.net.URI
 import java.util.UUID
 
 object AppConfig {
+    // Registration codes are kept in process memory only and never sent to another host.
+    @Volatile var invite: String = ""
 
     /** The default CarrierPony relay. Used unless the user has pointed the app at a self-hosted
      *  relay in Settings. */
-    const val defaultRelayBaseURL = "https://api.carrierpony.com"
+    const val defaultRelayBaseURL = ""
 
     /** Maximum total attachment bytes per message. Same ceiling as the phones. */
-    const val maxAttachmentBytes = 50 * 1024 * 1024
+    const val maxAttachmentBytes = 1024 * 1024 * 1024
 
     /** The push gateway. Desktop never registers for push; GatewayClient compiles against it. */
-    const val gatewayBaseURL = "https://push.carrierpony.com"
+    const val gatewayBaseURL = ""
 
     val defaultNostrRelays = listOf("wss://relay.damus.io", "wss://nos.lol")
 
@@ -68,7 +70,7 @@ object AppConfig {
      *  challenge-response auth must not travel in clear. */
     fun isValidRelayURL(url: String): Boolean = try {
         val u = URI(normalizedRelayURL(url))
-        u.scheme?.lowercase() == "https" && !u.host.isNullOrEmpty()
+        u.scheme?.lowercase() == "https" && !u.host.isNullOrEmpty() && u.userInfo == null && u.query == null && u.fragment == null && u.path.orEmpty().isEmpty()
     } catch (e: Exception) {
         false
     }

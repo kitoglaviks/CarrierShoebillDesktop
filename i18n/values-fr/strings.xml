@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CarrierPony Desktop: desktop-owned strings, Français.
+  CarrierShoebill Desktop: desktop-owned strings, Français.
   Same keys as i18n/values/strings.xml; a key missing here reads English. Never add a key
   here that the English file does not declare. Placeholders are java.util.Formatter syntax.
 -->
 <resources>
-    <string name="d_firstrun_title">Bienvenue dans CarrierPony</string>
+    <string name="d_firstrun_title">Bienvenue dans CarrierShoebill</string>
     <string name="d_firstrun_body">Choisissez une phrase de passe de lancement. Elle protège vos clés et vos messages sur cet ordinateur, et vous la saisirez à chaque ouverture de l\'app. Il n\'existe aucune récupération : si elle est perdue, les données ne pourront plus être ouvertes.</string>
     <string name="d_launch_passphrase">Phrase de passe de lancement</string>
     <string name="d_launch_passphrase_repeat">Répétez la phrase de passe</string>
@@ -16,10 +16,10 @@
     <string name="d_restore_one_device">La restauration déplace cette identité ici. Tant que la prise en charge multi-appareils n\'est pas disponible, utilisez-la sur un seul appareil à la fois : deux appareils sur une même identité se prennent mutuellement les messages scellés.</string>
     <string name="d_backup_label">Texte de la sauvegarde</string>
     <string name="d_backup_save_file">Enregistrer dans un fichier</string>
-    <string name="d_tray_open">Ouvrir CarrierPony</string>
+    <string name="d_tray_open">Ouvrir CarrierShoebill</string>
     <string name="d_tray_lock">Verrouiller</string>
     <string name="d_tray_quit">Quitter</string>
-    <string name="d_tray_tooltip_unread">CarrierPony, %1$d non lu(s)</string>
+    <string name="d_tray_tooltip_unread">CarrierShoebill, %1$d non lu(s)</string>
     <string name="d_messages_pick_title">Choisissez une conversation</string>
     <string name="d_messages_pick_body">Choisissez un contact, un groupe ou une chaîne à gauche, ou commencez-en une nouvelle avec le crayon.</string>
     <string name="d_account_unnamed">Sans nom</string>
@@ -56,8 +56,8 @@
     <string name="d_settings_notify">M\'avertir des nouveaux messages</string>
     <string name="d_settings_notify_sender">Afficher l\'expéditeur</string>
     <string name="d_settings_notify_sender_sub">Désactivé, aucun nom n\'apparaît dans une notification lisible de l\'autre bout de la pièce.</string>
-    <string name="d_settings_close_to_tray">Fermer la fenêtre laisse CarrierPony tourner dans la barre système</string>
-    <string name="d_settings_launch_at_login">Lancer CarrierPony à l\'ouverture de session</string>
+    <string name="d_settings_close_to_tray">Fermer la fenêtre laisse CarrierShoebill tourner dans la barre système</string>
+    <string name="d_settings_launch_at_login">Lancer CarrierShoebill à l\'ouverture de session</string>
     <string name="d_settings_launch_failed">Impossible de modifier l\'élément d\'ouverture.</string>
     <string name="d_settings_launch_unavailable">Le lancement à l\'ouverture de session est disponible depuis l\'app installée, pas depuis une exécution de développement.</string>
     <string name="d_settings_lock_minutes">Verrouiller après ce nombre de minutes d\'inactivité</string>
@@ -66,9 +66,9 @@
     <string name="d_settings_downloads_choose">Choisir…</string>
     <string name="d_settings_open_folder">Ouvrir le dossier</string>
     <string name="d_settings_downloads_note">Les fichiers restent chiffrés dans l\'app jusqu\'à ce que vous les enregistriez ou les ouvriez.</string>
-    <string name="d_settings_lan_firewall">L\'activer ouvre un port d\'écoute ; macOS ou Windows peut donc demander d\'autoriser CarrierPony dans le pare-feu.</string>
-    <string name="d_settings_lan_nearby">Appareils CarrierPony à proximité</string>
-    <string name="d_settings_relay_note">Un nouveau relais prend effet au prochain lancement de CarrierPony. Vous ne pouvez échanger des messages qu\'avec des personnes dont l\'app pointe vers le même relais.</string>
+    <string name="d_settings_lan_firewall">L\'activer ouvre un port d\'écoute ; macOS ou Windows peut donc demander d\'autoriser CarrierShoebill dans le pare-feu.</string>
+    <string name="d_settings_lan_nearby">Appareils CarrierShoebill à proximité</string>
+    <string name="d_settings_relay_note">Un nouveau relais prend effet au prochain lancement de CarrierShoebill. Vous ne pouvez échanger des messages qu\'avec des personnes dont l\'app pointe vers le même relais.</string>
     <string name="d_settings_updates">Mises à jour</string>
     <string name="d_updates_idle">La vérification des mises à jour n\'a pas encore été lancée.</string>
     <string name="d_updates_checking">Vérification…</string>
@@ -85,7 +85,7 @@
     <string name="d_about_repo">Code source sur GitHub</string>
     <string name="d_about_issues">Signaler un bug</string>
     <string name="d_about_copyright">Copyright 2026 Kevin Stewart. Licence Apache 2.0.</string>
-    <string name="d_feedback_subject">CarrierPony pour ordinateur, retours</string>
+    <string name="d_feedback_subject">CarrierShoebill pour ordinateur, retours</string>
     <string name="d_status_open_failed">Impossible d\'ouvrir un navigateur. L\'adresse est dans le presse-papiers : %1$s</string>
     <string name="d_err_passphrase_short">Utilisez au moins %1$d caractères.</string>
     <string name="d_err_passphrase_mismatch">Les deux phrases de passe ne correspondent pas.</string>

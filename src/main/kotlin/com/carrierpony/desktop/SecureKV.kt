@@ -1,5 +1,5 @@
 // SecureKV.kt
-// CarrierPony Desktop. The desktop counterpart of "a private SharedPreferences whose values are
+// CarrierShoebill Desktop. The desktop counterpart of "a private SharedPreferences whose values are
 // sealed under an AndroidKeyStore key", which is how all four Android key stores persist. One
 // JSON file maps a name to a blob sealed by the Vault, with the name as associated data, so a
 // value cannot be moved to another name. Names are stored in the clear, as they are on Android.

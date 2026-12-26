@@ -1,41 +1,37 @@
-name: Build
-
-# Every push and pull request: compile and run the full unit suite, including the vendored
-# crypto core's own tests and the i18n audit (I18nTest). A broken main is visible the same day,
-# not on release day.
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
-
+name: CarrierShoebill Desktop
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  build:
-    name: Build and test
-    runs-on: ubuntu-latest
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            task: packageDeb
+            ext: deb
+          - os: macos-latest
+            task: packageDmg
+            ext: dmg
+          - os: windows-latest
+            task: packageMsi
+            ext: msi
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
-
-      - name: Build and test
-        run: |
-          chmod +x gradlew
-          ./gradlew build
-
-      # Test XML carries whatever a test printed, which is the cheapest way to diagnose a
-      # failure that does not reproduce locally.
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@v4
+      - name: Test and package
+        shell: bash
+        run: ./gradlew test ${{ matrix.task }}
+      - uses: actions/upload-artifact@v4
         with:
-          name: test-results
-          path: build/test-results/test/
+          name: CarrierShoebill-${{ matrix.ext }}
+          path: build/compose/binaries/main/**/*.${{ matrix.ext }}
+          if-no-files-found: error

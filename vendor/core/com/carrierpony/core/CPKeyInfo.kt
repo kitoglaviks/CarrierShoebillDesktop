@@ -17,6 +17,8 @@
 
 package com.carrierpony.core
 
+import com.pgpony.android.crypto.pqc.CompositeKeyFacade
+
 import org.bouncycastle.openpgp.PGPPublicKey
 import org.bouncycastle.openpgp.PGPPublicKeyRing
 import org.bouncycastle.openpgp.PGPSecretKeyRing
@@ -39,7 +41,11 @@ object CPKeyInfo {
      * do not parse. Accepts armored or binary input.
      */
     fun primaryFingerprint(keyData: ByteArray): String? =
-        primaryKey(keyData)?.fingerprint?.let { bytesToHex(it) }
+        runCatching {
+            val raw = ShoebillKeys.raw(keyData)
+            if (CompositeKeyFacade.isCompositePrimary(raw)) CompositeKeyFacade.parse(raw).fingerprintHex.uppercase()
+            else primaryKey(CompositeKeyFacade.v4Algo35BaseBytes(raw) ?: raw)?.fingerprint?.let { bytesToHex(it) }
+        }.getOrNull()
 
     /**
      * The primary-key fingerprint of an armored public key, or null if the

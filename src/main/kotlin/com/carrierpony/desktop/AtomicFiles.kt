@@ -1,5 +1,5 @@
 // AtomicFiles.kt
-// CarrierPony Desktop. Every state file is written whole to a sibling temp file and moved into
+// CarrierShoebill Desktop. Every state file is written whole to a sibling temp file and moved into
 // place, so a crash or power cut leaves either the old file or the new one, never half of one.
 // Files are created 0600 where the filesystem has POSIX permissions (Windows relies on the
 // per-user %APPDATA% ACL instead).

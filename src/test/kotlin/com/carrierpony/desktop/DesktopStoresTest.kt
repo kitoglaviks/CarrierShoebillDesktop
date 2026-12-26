@@ -203,9 +203,9 @@ class DesktopStoresTest {
     @Test
     fun appConfigConstantsMatchAndroid() {
         // Copies of upstream AppSupport.kt constants. If upstream changes, change both.
-        assertEquals("https://api.carrierpony.com", AppConfig.defaultRelayBaseURL)
-        assertEquals(50 * 1024 * 1024, AppConfig.maxAttachmentBytes)
-        assertEquals("https://push.carrierpony.com", AppConfig.gatewayBaseURL)
+        assertEquals("", AppConfig.defaultRelayBaseURL)
+        assertEquals(1024 * 1024 * 1024, AppConfig.maxAttachmentBytes)
+        assertEquals("", AppConfig.gatewayBaseURL)
         assertEquals("DE300DE300DE300DE300DE300DE300DE300DE300", DemoMode.fingerprintHex)
         assertEquals("CarrierPony Demo", DemoMode.peerName)
         assertEquals(DemoMode.fingerprintHex, DemoMode.fingerprint.hex)

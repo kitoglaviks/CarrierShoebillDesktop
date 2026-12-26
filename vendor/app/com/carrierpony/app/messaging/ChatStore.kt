@@ -19,6 +19,7 @@ package com.carrierpony.app.messaging
 import com.carrierpony.app.AppConfig
 import com.carrierpony.app.DemoMode
 import com.carrierpony.app.attachments.AttachmentStore
+import com.carrierpony.app.attachments.ChunkTransfer
 import com.carrierpony.app.crypto.CryptoEngine
 import com.carrierpony.app.crypto.Fingerprint
 import com.carrierpony.app.crypto.PublicKey
@@ -469,25 +470,38 @@ class ChatStore(
         }?.fingerprint
     }
 
+    private fun receiveFile(part: Manifest.Part, data: ByteArray): ChatMessage.Attachment {
+        val name = part.filename ?: "file"
+        val mime = part.mime ?: "application/octet-stream"
+        if (part.kind != "blob") return ChatMessage.Attachment(UUID.randomUUID().toString(), name, mime,
+            data.size.toLong(), AttachmentStore.save(data,name))
+        val size = requireNotNull(part.size)
+        val dir = AttachmentStore.newParts()
+        scope.launch(Dispatchers.IO) {
+            try { ChunkTransfer.receive(dir,data,size,relay) }
+            catch (e: Exception) { dir.deleteRecursively(); _lastError.value = describe(e) }
+        }
+        return ChatMessage.Attachment(UUID.randomUUID().toString(),name,mime,size,dir.name)
+    }
+
     private fun fileLocked(incoming: IncomingMessage, peer: Fingerprint, direction: MessageDirection, viaLan: Boolean = false) {
         val manifest = incoming.manifest
+        if (manifest.threadID != Threading.pairwise(identity.hex,peer.hex)) return
+        if (manifest.reactionTo != null) {
+            if (manifest.parts.isEmpty() && manifest.emoji != null)
+                reactLocked(manifest.threadID, manifest.reactionTo, incoming.sender,
+                    Reaction(manifest.emoji, manifest.revision, manifest.messageID), false)
+            return
+        }
+        if (!manifest.validSizes()) return
         val message = ChatMessage(
+            replyTo = manifest.replyTo,
             id = manifest.messageID,
             threadID = manifest.threadID,
             peer = peer,
             direction = direction,
             text = incoming.text,
-            attachments = incoming.files.map { (part, data) ->
-                val mime = part.mime ?: "application/octet-stream"
-                val filename = part.filename ?: "file"
-                ChatMessage.Attachment(
-                    id = UUID.randomUUID().toString(),
-                    filename = filename,
-                    mime = mime,
-                    size = data.size.toLong(),
-                    localPath = AttachmentStore.save(data, filename)
-                )
-            },
+            attachments = incoming.files.map { (part,data) -> receiveFile(part,data) },
             sentAt = manifest.sentAt,
             expiresAt = manifest.expiresAt,
             isRead = direction == MessageDirection.OUTGOING,
@@ -522,35 +536,108 @@ class ChatStore(
         return out
     }
 
+
+    private val _reactions = kotlinx.coroutines.flow.MutableSharedFlow<Pair<String,String>>(extraBufferCapacity = 32)
+    val reactionNotices: kotlinx.coroutines.flow.SharedFlow<Pair<String,String>> = _reactions
+
+    fun reactionLabel(hex: String): String {
+        val fp = Fingerprint.from(hex) ?: return hex.takeLast(10)
+        return contactName(fp) ?: _groups.value.values.firstNotNullOfOrNull { it.member(fp)?.name } ?: hex.takeLast(10)
+    }
+
+    private fun reactLocked(thread: String, id: String, sender: Fingerprint, value: Reaction, group: Boolean) {
+        val conversation = if (group) null else _conversations.value[thread]
+        val list = (if (group) _groupMessages.value[thread] else conversation?.messages) ?: return
+        val old = list.firstOrNull { it.id == id && it.expiresAt > now } ?: return
+        val updated = old.withReaction(sender.hex, value)
+        if (updated === old) return
+        val items = list.map { if (it.id == id) updated else it }
+        if (group) _groupMessages.value = _groupMessages.value + (thread to items)
+        else _conversations.value = _conversations.value + (thread to requireNotNull(conversation).copy(messages = items))
+        persistLocked()
+        if (sender != identity && old.direction == MessageDirection.OUTGOING && value.emoji.isNotEmpty())
+            _reactions.tryEmit(reactionLabel(sender.hex) to value.emoji)
+    }
+
+    suspend fun react(message: ChatMessage, emoji: String) = withContext(Dispatchers.Default) {
+        if (emoji !in Reaction.choices) return@withContext
+        val thread = message.threadID
+        val group = _groups.value[thread]
+        val event = UUID.randomUUID().toString().uppercase()
+        val state = mutex.withLock {
+            val list = if (group != null) _groupMessages.value[thread] else _conversations.value[thread]?.messages
+            val target = list?.firstOrNull { it.id == message.id && it.expiresAt > now } ?: return@withContext
+            val prev = target.reactions[identity.hex]
+            val next = Reaction(if (prev?.emoji == emoji) "" else emoji,
+                maxOf((prev?.revision ?: 0L) + 1L, System.currentTimeMillis()), event)
+            seenMessageIDs.add(event)
+            reactLocked(thread, target.id, identity, next, group != null)
+            next
+        }
+        val expires = minOf(message.expiresAt, now + defaultTTL)
+        try {
+            if (group == null) {
+                val peer = _conversations.value[thread]?.peer ?: return@withContext
+                val to = contacts().firstOrNull { it.fingerprint == peer } ?: return@withContext
+                val outgoing = OutgoingMessage(threadID=thread, expiresAt=expires, reactionTo=message.id,
+                    emoji=state.emoji, revision=state.revision)
+                deliverToPeer(factory.build(outgoing, to.publicKey, event), peer, expires, silent=true)
+                if (multiDevice) sendSelfCopy(outgoing,event)
+            } else {
+                val key = groupKeys?.key(thread,group.epoch) ?: error("No group key")
+                val manifest = Manifest(1, "reaction", event, thread, sentAt=now, expiresAt=expires,
+                    parts=emptyList(), groupID=thread, epoch=group.epoch, reactionTo=message.id,
+                    emoji=state.emoji, revision=state.revision)
+                val bytes = CPN1.encode(manifest.encoded(), emptyList())
+                val payload = groupMagic + GroupCrypto.seal(bytes, thread, identity, group.epoch, key, crypto)
+                // Subscribers only have the admin roster. Do not expose subscribers to each other.
+                val recipients = group.members.map { it.fingerprint }.filter { it != identity }.toMutableList()
+                if (multiDevice && (!group.isChannel || group.isAdmin(identity))) recipients.add(identity)
+                for (peer in recipients) {
+                    try {
+                        val address = sealedGroupSendAddress(thread, group.epoch, peer)
+                        if (address != null && !groupMemberUsesPeerPath(thread,group.epoch,peer))
+                            relay.sealedSend(address,payload,expires,true)
+                        else deliverToPeer(payload,peer,expires,true)
+                    } catch (e: Exception) { _lastError.value = describe(e) }
+                }
+            }
+        } catch (e: Exception) { _lastError.value = describe(e) }
+    }
+
     suspend fun send(
         text: String?,
         attachments: List<OutgoingMessage.Attachment> = emptyList(),
         to: Contact,
-        ttl: Long? = null
+        ttl: Long? = null,
+        replyTo: String? = null
     ) {
-        val totalBytes = attachments.sumOf { it.data.size.toLong() }
+        val totalBytes = attachments.sumOf { it.length }
         if (totalBytes > AppConfig.maxAttachmentBytes) {
             val mb = AppConfig.maxAttachmentBytes / (1024 * 1024)
             _lastError.value = "That attachment is too large to send (limit $mb MB)."
             return
         }
 
+        val prepared = try { ChunkTransfer.prepare(attachments,relay) }
+            catch (e: Exception) { _lastError.value = describe(e); return }
         val threadID = Threading.pairwise(identity.hex, to.fingerprint.hex)
         // An explicit ttl wins; otherwise the conversation's disappearing timer;
         // otherwise the standard default.
         val expiresAt = now + (ttl ?: _disappearingTimers.value[threadID] ?: defaultTTL)
         val messageID = UUID.randomUUID().toString().uppercase()
-        val outgoing = OutgoingMessage(threadID = threadID, text = text, attachments = attachments, expiresAt = expiresAt)
+        val target = replyTo?.takeIf { id -> _conversations.value[threadID]?.messages?.any { it.id == id && it.expiresAt > now } == true }
+        val outgoing = OutgoingMessage(threadID = threadID, text = text, attachments = prepared, expiresAt = expiresAt, replyTo=target)
 
         // Persist attachment bytes to disk for the local echo (kept out of the
         // conversation store and out of memory).
-        val storedAttachments = attachments.map { attachment ->
+        val storedAttachments = prepared.map { attachment ->
             ChatMessage.Attachment(
                 id = UUID.randomUUID().toString(),
                 filename = attachment.filename,
                 mime = attachment.mime,
-                size = attachment.data.size.toLong(),
-                localPath = AttachmentStore.save(attachment.data, attachment.filename)
+                size = attachment.length,
+                localPath = attachment.localParts ?: AttachmentStore.save(attachment.data, attachment.filename)
             )
         }
 
@@ -560,7 +647,7 @@ class ChatStore(
             threadID = threadID,
             peer = to.fingerprint,
             direction = MessageDirection.OUTGOING,
-            text = text,
+            text = text, replyTo=target,
             attachments = storedAttachments,
             sentAt = now,
             expiresAt = expiresAt,
@@ -2273,7 +2360,7 @@ class ChatStore(
 
     /** Send a message to a group: seal it once, fan out the identical payload to
      *  every member, plus a silent self-copy for my other devices. */
-    suspend fun sendGroupMessage(groupID: String, text: String, attachments: List<OutgoingMessage.Attachment> = emptyList()) {
+    suspend fun sendGroupMessage(groupID: String, text: String, attachments: List<OutgoingMessage.Attachment> = emptyList(), replyTo: String? = null) {
         val gk = groupKeys ?: return
         val trimmed = text.trim()
         if (trimmed.isEmpty() && attachments.isEmpty()) return
@@ -2284,19 +2371,24 @@ class ChatStore(
             _lastError.value = "No key for this group's current epoch yet. Wait for an admin's update and try again."
             return
         }
+        val prepared = try { ChunkTransfer.prepare(attachments,relay) }
+            catch (e: Exception) { _lastError.value = describe(e); return }
+        val target = replyTo?.takeIf { id -> _groupMessages.value[groupID]?.any {
+            it.id == id && it.expiresAt > now && (!group.isChannel || group.isAdmin(it.peer))
+        } == true }
         val messageID = UUID.randomUUID().toString().uppercase()
         val expiresAt = now + defaultTTL
         val container = try {
-            buildGroupContainer(if (trimmed.isEmpty()) null else trimmed, attachments, groupID, group.epoch, messageID, expiresAt)
+            buildGroupContainer(if (trimmed.isEmpty()) null else trimmed, prepared, groupID, group.epoch, messageID, expiresAt, target)
         } catch (e: Exception) {
             _lastError.value = describe(e); return
         }
-        val storedAttachments = attachments.map { a ->
-            val localPath = AttachmentStore.save(a.data, a.filename)
-            ChatMessage.Attachment(UUID.randomUUID().toString(), a.filename, a.mime, a.data.size.toLong(), localPath)
+        val storedAttachments = prepared.map { a ->
+            val localPath = a.localParts ?: AttachmentStore.save(a.data, a.filename)
+            ChatMessage.Attachment(UUID.randomUUID().toString(), a.filename, a.mime, a.length, localPath)
         }
         val local = ChatMessage(
-            id = messageID, threadID = groupID, peer = identity, direction = MessageDirection.OUTGOING,
+            id = messageID, threadID = groupID, replyTo=target, peer = identity, direction = MessageDirection.OUTGOING,
             text = if (trimmed.isEmpty()) null else trimmed, attachments = storedAttachments,
             sentAt = now, expiresAt = expiresAt, isRead = true
         )
@@ -2355,7 +2447,7 @@ class ChatStore(
         }
     }
 
-    private fun buildGroupContainer(text: String?, attachments: List<OutgoingMessage.Attachment>, groupID: String, epoch: Int, messageID: String, expiresAt: Long): ByteArray {
+    private fun buildGroupContainer(text: String?, attachments: List<OutgoingMessage.Attachment>, groupID: String, epoch: Int, messageID: String, expiresAt: Long, replyTo: String?): ByteArray {
         val parts = mutableListOf<ByteArray>()
         val meta = mutableListOf<Manifest.Part>()
         if (text != null) {
@@ -2364,11 +2456,11 @@ class ChatStore(
         }
         for (a in attachments) {
             parts.add(a.data)
-            meta.add(Manifest.Part(kind = "file", mime = a.mime, filename = a.filename, size = a.data.size.toLong()))
+            meta.add(Manifest.Part(kind = if (a.localParts != null) "blob" else "file", mime = a.mime, filename = a.filename, size = a.length))
         }
         val manifest = Manifest(
             v = 1, type = "group-msg", messageID = messageID, threadID = groupID,
-            sentAt = now, expiresAt = expiresAt, parts = meta, groupID = groupID, epoch = epoch
+            sentAt = now, expiresAt = expiresAt, parts = meta, groupID = groupID, epoch = epoch, replyTo=replyTo
         )
         return CPN1.encode(manifest.encoded(), parts)
     }
@@ -2398,7 +2490,15 @@ class ChatStore(
         if (seenMessageIDs.contains(manifest.messageID)) return true
         if (manifest.expiresAt <= now) { seenMessageIDs.add(manifest.messageID); return true }
         android.util.Log.d("CPCHAN", "msg-recv group=${groupID.takeLast(8)} isChannel=${group.isChannel} from=${sender.hex.takeLast(8)} adminOK=${group.isAdmin(sender)}")
-        if (group.isChannel && sender != identity && !group.isAdmin(sender)) {
+        if (manifest.threadID != groupID || manifest.groupID != groupID) return true
+        if (manifest.type == "reaction") {
+            if (manifest.epoch == group.epoch && manifest.parts.isEmpty() && manifest.reactionTo != null && manifest.emoji != null) {
+                reactLocked(groupID, manifest.reactionTo, sender, Reaction(manifest.emoji, manifest.revision, manifest.messageID), true)
+            }
+            seenMessageIDs.add(manifest.messageID)
+            return true
+        }
+        if (manifest.type != "group-msg" || (group.isChannel && !group.isAdmin(sender))) {
             // Channel: only admins may post. Drop anything else (consume, do not retry).
             seenMessageIDs.add(manifest.messageID)
             return true
@@ -2409,15 +2509,14 @@ class ChatStore(
             if (i >= decoded.parts.size) break
             when (part.kind) {
                 "text" -> text = String(decoded.parts[i], Charsets.UTF_8)
-                "file" -> {
-                    val filename = part.filename ?: "file"
-                    val localPath = AttachmentStore.save(decoded.parts[i], filename)
-                    atts.add(ChatMessage.Attachment(UUID.randomUUID().toString(), filename, part.mime ?: "application/octet-stream", decoded.parts[i].size.toLong(), localPath))
+                "file", "blob" -> {
+                    if (!manifest.validSizes()) return true
+                    atts.add(receiveFile(part,decoded.parts[i]))
                 }
             }
         }
         val message = ChatMessage(
-            id = manifest.messageID, threadID = groupID, peer = sender,
+            id = manifest.messageID, threadID = groupID, peer = sender, replyTo=manifest.replyTo,
             direction = if (sender == identity) MessageDirection.OUTGOING else MessageDirection.INCOMING,
             text = text, attachments = atts, sentAt = manifest.sentAt, expiresAt = manifest.expiresAt,
             isRead = sender == identity
@@ -2486,6 +2585,8 @@ class ChatStore(
                     .put("expiresAt", message.expiresAt)
                     .put("isRead", message.isRead)
                     .put("viaLan", message.viaLan)
+                    .put("replyTo", message.replyTo)
+                    .put("reactions", Reaction.write(message.reactions))
                 if (message.text != null) messageJson.put("text", message.text)
                 messagesArray.put(messageJson)
             }
@@ -2529,6 +2630,8 @@ class ChatStore(
                     .put("expiresAt", message.expiresAt)
                     .put("isRead", message.isRead)
                     .put("viaLan", message.viaLan)
+                    .put("replyTo", message.replyTo)
+                    .put("reactions", Reaction.write(message.reactions))
                 if (message.text != null) mj.put("text", message.text)
                 marr.put(mj)
             }
@@ -2586,7 +2689,7 @@ class ChatStore(
                         sentAt = m.getLong("sentAt"),
                         expiresAt = m.getLong("expiresAt"),
                         isRead = m.getBoolean("isRead"),
-                        viaLan = m.optBoolean("viaLan", false)
+                        viaLan = m.optBoolean("viaLan", false), replyTo = m.optString("replyTo").takeIf { it.isNotEmpty() }, reactions = Reaction.read(m)
                     ))
                 }
                 restored[stored.getString("threadID")] = Conversation(
@@ -2639,7 +2742,7 @@ class ChatStore(
                             text = if (m.has("text")) m.getString("text") else null,
                             attachments = atts, sentAt = m.getLong("sentAt"), expiresAt = m.getLong("expiresAt"),
                             isRead = m.getBoolean("isRead"),
-                            viaLan = m.optBoolean("viaLan", false)
+                            viaLan = m.optBoolean("viaLan", false), replyTo = m.optString("replyTo").takeIf { it.isNotEmpty() }, reactions = Reaction.read(m)
                         ))
                     }
                     restoredThreads[t.getString("groupID")] = msgs.sortedBy { it.sentAt }

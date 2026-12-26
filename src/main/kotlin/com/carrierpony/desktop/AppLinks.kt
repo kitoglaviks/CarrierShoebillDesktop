@@ -1,5 +1,5 @@
 // AppLinks.kt
-// CarrierPony Desktop. D11: outbound links from Settings (the project's own repo and site, the
+// CarrierShoebill Desktop. D11: outbound links from Settings (the project's own repo and site, the
 // self-host page, the rest of the NorseHorse family), the browser handoff, and the icon cache.
 //
 // openUri() is only ever called with the constants in this file or a mailto built here. Nothing
@@ -41,16 +41,15 @@ import java.util.Locale
 import javax.imageio.ImageIO
 
 object Links {
-    const val WEBSITE = "https://carrierpony.com"
-    const val DESKTOP_DOWNLOAD = "$WEBSITE/desktop"
-    const val SELF_HOST = "$WEBSITE/self-host"
-    const val REPO = "https://github.com/norsehorse-dev/CarrierPonyDesktop"
+    const val WEBSITE = "https://github.com/kitoglaviks/CarrierShoebillDesktop"
+    const val DESKTOP_DOWNLOAD = "$WEBSITE/releases"
+    const val SELF_HOST = "https://github.com/kitoglaviks/CarrierShoebill-Relay"
+    const val REPO = "https://github.com/kitoglaviks/CarrierShoebillDesktop"
     const val ISSUES = "$REPO/issues"
     /** The crypto core this app compiles, in the repository it is vendored from. */
-    const val CORE = "https://github.com/norsehorse-dev/CarrierPonyAndroid/tree/HEAD/carrierponycore"
-    const val RELAY_REPO = "https://github.com/norsehorse-dev/CarrierPony-Relay"
+    const val CORE = "https://github.com/kitoglaviks/CarrierShoebillAndroid/tree/HEAD/carrierponycore"
+    const val RELAY_REPO = "https://github.com/kitoglaviks/CarrierShoebill-Relay"
     const val PONY_FAMILY = "https://pony.norsehor.se"
-    const val SUPPORT_EMAIL = "support@carrierpony.com"
 }
 
 /**

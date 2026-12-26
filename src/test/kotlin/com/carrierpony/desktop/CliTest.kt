@@ -113,9 +113,9 @@ class CliTest {
     @Test
     fun relayMustBeHttps() {
         val u = user(null)
-        assertEquals("https://api.carrierpony.com", u.run("relay").out)
+        assertEquals("", u.run("relay").out)
         assertEquals(ExitCode.FAILURE, u.run("relay", "http://relay.example.com").code)
         assertEquals("https://relay.example.com", u.run("relay", "https://relay.example.com/").out)
-        assertEquals("https://api.carrierpony.com", u.run("relay", "default").out)
+        assertEquals("", u.run("relay", "default").out)
     }
 }

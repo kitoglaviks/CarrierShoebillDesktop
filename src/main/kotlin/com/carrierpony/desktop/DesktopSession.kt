@@ -1,5 +1,5 @@
 // DesktopSession.kt
-// CarrierPony Desktop. One unlocked account's messaging stack: the vendored crypto engine,
+// CarrierShoebill Desktop. One unlocked account's messaging stack: the vendored crypto engine,
 // RelayClient, ContactStore and ChatStore, wired to the desktop key stores. It is the slice of
 // Android's AppModel.buildStack() that matters on a desktop, without the Context plumbing, push,
 // SMS, Nostr or WAN-direct. Wired as the phones' 4.0 stack is: caps, contact requests, the
@@ -74,7 +74,7 @@ class DesktopSession(
         }
     )
 
-    val relay = RelayClient(baseURL = relayBaseURL, crypto = crypto, deviceID = deviceID)
+    val relay = RelayClient(baseURL = relayBaseURL, invite = if (relayBaseURL==AppConfig.relayBaseURL()) AppConfig.invite else "", crypto = crypto, deviceID = deviceID)
 
     val store = ChatStore(
         identity = identity.fingerprint,

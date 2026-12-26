@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CarrierPony Desktop: the desktop-owned string layer (English base).
+  CarrierShoebill Desktop: the desktop-owned string layer (English base).
   Only wording the Android app does not have belongs here. Anything Android already says is
   looked up in vendor/app-strings/ (synced from CarrierPonyAndroid, never edited here).
   A key declared in this file is owned by the desktop layer in every language; see Strings.kt.
@@ -9,7 +9,7 @@
 <resources>
 
     <!-- Gated screens -->
-    <string name="d_firstrun_title">Welcome to CarrierPony</string>
+    <string name="d_firstrun_title">Welcome to CarrierShoebill</string>
     <string name="d_firstrun_body">Choose a launch passphrase. It protects your keys and messages on this computer, and you will type it each time the app opens. There is no recovery: if it is lost, the data here cannot be opened.</string>
     <string name="d_launch_passphrase">Launch passphrase</string>
     <string name="d_launch_passphrase_repeat">Repeat the passphrase</string>
@@ -22,10 +22,10 @@
     <string name="d_backup_save_file">Save to a file</string>
 
     <!-- Tray -->
-    <string name="d_tray_open">Open CarrierPony</string>
+    <string name="d_tray_open">Open CarrierShoebill</string>
     <string name="d_tray_lock">Lock</string>
     <string name="d_tray_quit">Quit</string>
-    <string name="d_tray_tooltip_unread">CarrierPony, %1$d unread</string>
+    <string name="d_tray_tooltip_unread">CarrierShoebill, %1$d unread</string>
 
     <!-- Messages -->
     <string name="d_messages_pick_title">Pick a conversation</string>
@@ -65,13 +65,13 @@
     <string name="d_theme_dark">Dark</string>
     <string name="d_settings_language_system">System (%1$s)</string>
     <string name="d_settings_language_note">Takes effect right away. Messages and contact names are never translated.</string>
-    <string name="d_settings_notifications">Notifications and lock</string>
+    <string name="d_settings_notifications">Window and lock</string>
     <string name="d_settings_notifications_sub">What the app does while you are not looking at it</string>
     <string name="d_settings_notify">Notify me about new messages</string>
     <string name="d_settings_notify_sender">Show who a message is from</string>
     <string name="d_settings_notify_sender_sub">Off keeps names off a notification that can be read from across the room.</string>
-    <string name="d_settings_close_to_tray">Closing the window keeps CarrierPony running in the tray</string>
-    <string name="d_settings_launch_at_login">Start CarrierPony when I log in</string>
+    <string name="d_settings_close_to_tray">Closing the window keeps CarrierShoebill running in the tray</string>
+    <string name="d_settings_launch_at_login">Start CarrierShoebill when I log in</string>
     <string name="d_settings_launch_failed">Could not change the login item.</string>
     <string name="d_settings_launch_unavailable">Start at login is available from the installed app, not from a development run.</string>
     <string name="d_settings_lock_minutes">Lock after idle minutes</string>
@@ -80,9 +80,9 @@
     <string name="d_settings_downloads_choose">Choose…</string>
     <string name="d_settings_open_folder">Open folder</string>
     <string name="d_settings_downloads_note">Files stay encrypted inside the app until you save or open them.</string>
-    <string name="d_settings_lan_firewall">Turning this on opens a listening port, so macOS or Windows may ask to allow CarrierPony through the firewall.</string>
-    <string name="d_settings_lan_nearby">CarrierPony devices nearby</string>
-    <string name="d_settings_relay_note">A new relay takes effect the next time CarrierPony starts. You can only exchange messages with people whose app points at the same relay.</string>
+    <string name="d_settings_lan_firewall">Turning this on opens a listening port, so macOS or Windows may ask to allow CarrierShoebill through the firewall.</string>
+    <string name="d_settings_lan_nearby">CarrierShoebill devices nearby</string>
+    <string name="d_settings_relay_note">Use the same relay as your contacts. Changes apply immediately.</string>
     <string name="d_settings_updates">Updates</string>
     <string name="d_updates_idle">The update check has not run yet.</string>
     <string name="d_updates_checking">Checking…</string>
@@ -99,7 +99,7 @@
     <string name="d_about_repo">Source on GitHub</string>
     <string name="d_about_issues">Report a bug</string>
     <string name="d_about_copyright">Copyright 2026 Kevin Stewart. Apache License 2.0.</string>
-    <string name="d_feedback_subject">CarrierPony for desktop, feedback</string>
+    <string name="d_feedback_subject">CarrierShoebill for desktop, feedback</string>
     <string name="d_status_open_failed">Could not open a browser. The address is on your clipboard: %1$s</string>
 
 

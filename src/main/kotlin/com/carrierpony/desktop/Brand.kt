@@ -1,5 +1,5 @@
 // Brand.kt
-// CarrierPony Desktop. D11: the brand layer. The gradient, the spacing and radius scales, and the
+// CarrierShoebill Desktop. D11: the brand layer. The gradient, the spacing and radius scales, and the
 // widgets every screen is built from: avatars, badges, the round toolbar button, section cards,
 // the empty state, the status strip and the dialog chrome.
 //
@@ -250,7 +250,7 @@ fun BrandRule(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(2.dp).clip(RoundedCornerShape(1.dp)).background(Brand.gradient()))
 }
 
-/** The big bold title the phone shows at the top of a tab ("CarrierPony", "Files", "Settings"). */
+/** The big bold title the phone shows at the top of a tab ("CarrierShoebill", "Files", "Settings"). */
 @Composable
 fun TabTitle(title: String, modifier: Modifier = Modifier) {
     Text(

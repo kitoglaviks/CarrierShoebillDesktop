@@ -1,5 +1,5 @@
 // SelfTest.kt
-// CarrierPony Desktop. `carrierpony selftest` proves the vendored crypto core runs on THIS JVM,
+// CarrierShoebill Desktop. `carrierpony selftest` proves the vendored crypto core runs on THIS JVM,
 // outside the unit-test harness. It walks the operations a real conversation needs, in order:
 // two identities, a relay-challenge signature, a sealed envelope, the refusal of an unknown
 // sender, and a passphrase box. Exit code 0 means every step passed.
@@ -34,7 +34,7 @@ object SelfTest {
     /** Runs every step and returns the process exit code: 0 all passed, 1 otherwise. */
     fun run(): Int {
         failures = 0
-        println("CarrierPony Desktop ${AppVersion.VERSION} selftest")
+        println("CarrierShoebill Desktop ${AppVersion.VERSION} selftest")
         println("  JVM   ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}")
 
         val (a: CPGeneratedIdentity, b: CPGeneratedIdentity) = try {

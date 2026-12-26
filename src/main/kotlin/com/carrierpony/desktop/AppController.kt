@@ -1,5 +1,5 @@
 // AppController.kt
-// CarrierPony Desktop. What the window is showing and why: no vault yet, locked, unlocked with
+// CarrierShoebill Desktop. What the window is showing and why: no vault yet, locked, unlocked with
 // no identity, or ready with a running session. All the decisions live here, in plain Kotlin
 // with no Compose imports, so they are unit-tested; Gui.kt only draws the current stage and
 // forwards clicks.
@@ -102,20 +102,21 @@ class AppController(
         return true
     }
 
-    suspend fun createIdentity(name: String): Boolean {
+    suspend fun createIdentity(name: String, options: com.carrierpony.core.IdentityOptions = com.carrierpony.core.IdentityOptions()): Boolean {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) { _error.value = tr("d_err_name_required"); return false }
         val a = accounts ?: return false
-        val identity = withContext(Dispatchers.Default) { a.create(trimmed) }
+        val identity = try { withContext(Dispatchers.Default) { a.create(trimmed,options=options) } }
+            catch (e: Exception) { _error.value = tr("cs_key_error"); return false }
         _error.value = null
         ready(a, identity.fingerprint.hex)
         return true
     }
 
-    suspend fun restoreBackup(blob: String, backupPassphrase: String): Boolean {
+    suspend fun restoreBackup(blob: String, backupPassphrase: String, keyPass: String = ""): Boolean {
         val a = accounts ?: return false
         val identity = try {
-            withContext(Dispatchers.Default) { a.restoreBackup(blob, backupPassphrase) }
+            withContext(Dispatchers.Default) { a.restoreBackup(blob, backupPassphrase, keyPass) }
         } catch (e: BackupException) {
             _error.value = e.message; return false
         }
@@ -175,6 +176,12 @@ class AppController(
 
     // ── Several accounts ───────────────────────────────────────────────
 
+    suspend fun reloadRelay() {
+        val active = _stage.value as? Stage.Ready ?: return
+        stopSession()
+        ready(active.accounts, active.session.identity.fingerprint.hex)
+    }
+
     suspend fun switchAccount(fprHex: String): Boolean {
         val a = accounts ?: return false
         val current = (_stage.value as? Stage.Ready)?.session?.identity?.fingerprint?.hex
@@ -187,20 +194,21 @@ class AppController(
     }
 
     /** Add an account while unlocked and make it active. Same rules as createIdentity. */
-    suspend fun addAccount(name: String): Boolean {
+    suspend fun addAccount(name: String, options: com.carrierpony.core.IdentityOptions = com.carrierpony.core.IdentityOptions()): Boolean {
         val a = accounts ?: return false
         val trimmed = name.trim()
         if (trimmed.isEmpty()) { _error.value = tr("d_err_name_required"); return false }
-        val identity = withContext(Dispatchers.Default) { a.create(trimmed) }
+        val identity = try { withContext(Dispatchers.Default) { a.create(trimmed,options=options) } }
+            catch (e: Exception) { _error.value = tr("cs_key_error"); return false }
         stopSession()
         ready(a, identity.fingerprint.hex)
         return true
     }
 
-    suspend fun addAccountFromBackup(blob: String, backupPassphrase: String): Boolean {
+    suspend fun addAccountFromBackup(blob: String, backupPassphrase: String, keyPass: String = ""): Boolean {
         val a = accounts ?: return false
         val identity = try {
-            withContext(Dispatchers.Default) { a.restoreBackup(blob, backupPassphrase) }
+            withContext(Dispatchers.Default) { a.restoreBackup(blob, backupPassphrase, keyPass) }
         } catch (e: BackupException) {
             _error.value = e.message; return false
         }
@@ -279,7 +287,7 @@ class AppController(
         } else {
             if (fresh.size == 1) tr("d_notify_one") else tr("d_notify_many", fresh.size)
         }
-        notifier("CarrierPony", body)
+        notifier("CarrierShoebill", body)
     }
 
     /** Runs for the life of the app: locks when idle longer than the setting. Call once. */

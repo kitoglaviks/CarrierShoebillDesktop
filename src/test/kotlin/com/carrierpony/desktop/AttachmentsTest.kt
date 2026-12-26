@@ -65,7 +65,7 @@ class AttachmentsTest {
         val file = dir.resolve("small.bin"); Files.write(file, ByteArray(10))
         assertEquals(1, Attachments.fromFiles(listOf(file), alreadyPending = AppConfig.maxAttachmentBytes - 10L).size)
         val e = assertFailsWith<Attachments.Rejected> { Attachments.fromFiles(listOf(file), alreadyPending = AppConfig.maxAttachmentBytes - 9L) }
-        assertTrue(e.message!!.contains("50 MB"))
+        assertTrue(e.message!!.contains("1024 MB"))
     }
 
     @Test

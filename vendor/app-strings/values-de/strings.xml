@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CarrierPony</string>
-    <string name="lock_title">CarrierPony ist gesperrt</string>
+    <string name="app_name">CarrierShoebill</string>
+    <string name="lock_title">CarrierShoebill ist gesperrt</string>
     <string name="lock_body">Entsperre mit Fingerabdruck, Gesicht oder Geräte-Anmeldedaten.</string>
     <string name="lock_unlock">Entsperren</string>
     <string name="lock_dropped_title">Nichts wurde gespeichert</string>
-    <string name="lock_dropped_body">Der Systemdialog war länger als zwei Minuten geöffnet. Deshalb hat sich die App-Sperre aktiviert und CarrierPony hat deine Auswahl nicht verwendet. Es wurde nichts gespeichert oder angehängt. Bitte versuche es noch einmal.</string>
+    <string name="lock_dropped_body">Der Systemdialog war länger als zwei Minuten geöffnet. Deshalb hat sich die App-Sperre aktiviert und CarrierShoebill hat deine Auswahl nicht verwendet. Es wurde nichts gespeichert oder angehängt. Bitte versuche es noch einmal.</string>
     <string name="common_cancel">Abbrechen</string>
     <string name="common_done">Fertig</string>
     <string name="common_back">Zurück</string>
@@ -122,7 +122,7 @@
     <string name="backup_share_failed">Die Datei konnte nicht geteilt werden. Versuche es mit Kopieren.</string>
     <string name="backup_share_chooser">Sicherung teilen</string>
     <string name="restore_title">Sicherung importieren</string>
-    <string name="restore_body">Füge eine verschlüsselte CarrierPony-Sicherung ein und gib ihre Passphrase ein, um deine Identität auf diesem Gerät wiederherzustellen.</string>
+    <string name="restore_body">Füge eine verschlüsselte CarrierShoebill-Sicherung ein und gib ihre Passphrase ein, um deine Identität auf diesem Gerät wiederherzustellen.</string>
     <string name="restore_button">Wiederherstellen</string>
     <string name="restore_failed">Wiederherstellen fehlgeschlagen. Prüfe den Sicherungstext und die Passphrase.</string>
     <string name="import_title">Schlüssel importieren</string>
@@ -134,7 +134,7 @@
     <string name="import_replaces">Der Import ersetzt deine aktuelle Identität auf diesem Gerät. Sichere sie vorher, falls du sie noch brauchst.</string>
     <string name="import_file_unreadable">Diese Datei ließ sich nicht als Textschlüssel lesen.</string>
     <string name="import_failed">Import fehlgeschlagen.</string>
-    <string name="report_intro">Deine Meldung geht zur Prüfung an den Entwickler von CarrierPony. Da Nachrichten Ende-zu-Ende-verschlüsselt sind, wird nur geteilt, was du unten angibst.</string>
+    <string name="report_intro">Deine Meldung geht zur Prüfung an den Entwickler von CarrierShoebill. Da Nachrichten Ende-zu-Ende-verschlüsselt sind, wird nur geteilt, was du unten angibst.</string>
     <string name="report_reason">Grund</string>
     <string name="report_spam">Spam</string>
     <string name="report_harassment">Belästigung oder Missbrauch</string>
@@ -163,8 +163,8 @@
     <string name="pair_enter_invite">Einladung eingeben</string>
     <string name="pair_hub_hint">Persönlich koppelt ein einziger Scan beide Telefone. Eine Ferneinladung verbindet euch sofort; vergleicht danach die Sicherheitsnummer, um den Kontakt als verifiziert zu markieren.</string>
     <string name="pair_pairing">Wird gekoppelt…</string>
-    <string name="pair_bad_qr">Dieser QR-Code ist kein gültiger CarrierPony-Code, oder sein Fingerabdruck passt nicht zu seinem Schlüssel.</string>
-    <string name="pair_scan_prompt">Scanne einen CarrierPony-Code</string>
+    <string name="pair_bad_qr">Dieser QR-Code ist kein gültiger CarrierShoebill-Code, oder sein Fingerabdruck passt nicht zu seinem Schlüssel.</string>
+    <string name="pair_scan_prompt">Scanne einen CarrierShoebill-Code</string>
     <string name="pair_your_code_cd">Dein Kopplungscode</string>
     <string name="pair_preparing">Dein Code wird vorbereitet…</string>
     <string name="pair_your_fingerprint">Dein Fingerabdruck</string>
@@ -181,12 +181,12 @@
     <string name="pair_demo_needs_identity">Erstelle zuerst eine Identität und probiere den Demo-Code dann erneut.</string>
     <string name="pair_couldnt_pair_invite">Kopplung fehlgeschlagen. Prüfe die Einladung und deine Verbindung.</string>
     <string name="pair_couldnt_pair">Kopplung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="pair_peer_needs_update">Dieser Kontakt nutzt eine ältere Version von CarrierPony. Bitte ihn, auf Version 4.0 oder neuer zu aktualisieren, und koppelt euch dann erneut.</string>
-    <string name="pair_needs_4_0_note">Die andere Person braucht CarrierPony 4.0 oder neuer, um diesen Code zu verwenden.</string>
+    <string name="pair_peer_needs_update">Dieser Kontakt nutzt eine ältere Version von CarrierShoebill. Bitte ihn, auf Version 4.0 oder neuer zu aktualisieren, und koppelt euch dann erneut.</string>
+    <string name="pair_needs_4_0_note">Die andere Person braucht CarrierShoebill 4.0 oder neuer, um diesen Code zu verwenden.</string>
     <string name="pair_add_by_key">Per öffentlichem Schlüssel hinzufügen</string>
     <string name="pair_add_by_key_title">Per öffentlichem Schlüssel hinzufügen</string>
-    <string name="pair_key_intro">Füge den öffentlichen CarrierPony-Schlüssel der anderen Person ein oder öffne ihn aus einer Datei. Die Person erhält eine Anfrage, dich ebenfalls hinzuzufügen.</string>
-    <string name="pair_key_needs_4_0_note">Die andere Person braucht CarrierPony 4.0 oder neuer, um deine Anfrage zu sehen.</string>
+    <string name="pair_key_intro">Füge den öffentlichen CarrierShoebill-Schlüssel der anderen Person ein oder öffne ihn aus einer Datei. Die Person erhält eine Anfrage, dich ebenfalls hinzuzufügen.</string>
+    <string name="pair_key_needs_4_0_note">Die andere Person braucht CarrierShoebill 4.0 oder neuer, um deine Anfrage zu sehen.</string>
     <string name="pair_key_open_file">Datei öffnen</string>
     <string name="pair_key_pick_app">Aus Schlüssel-App wählen</string>
     <string name="pair_key_pgpony_note">Die Auswahl aus PGPony erfordert PGPony 4.8.1 oder neuer.</string>
@@ -194,10 +194,10 @@
     <string name="pair_key_add">Kontakt hinzufügen</string>
     <string name="pair_key_err_secret">Das ist ein privater Schlüssel. Gib einen privaten Schlüssel niemals an andere weiter. Frag die andere Person nach ihrem öffentlichen Schlüssel.</string>
     <string name="pair_key_err_not_key">Das sieht nicht nach einem öffentlichen Schlüssel aus.</string>
-    <string name="pair_key_err_unsupported">CarrierPony kann diese Art von Schlüssel nicht verwenden. Frag die andere Person nach dem öffentlichen Schlüssel aus ihrer CarrierPony-App.</string>
+    <string name="pair_key_err_unsupported">CarrierShoebill kann diese Art von Schlüssel nicht verwenden. Frag die andere Person nach dem öffentlichen Schlüssel aus ihrer CarrierShoebill-App.</string>
     <string name="pair_key_err_own">Das ist dein eigener Schlüssel.</string>
     <string name="pair_key_err_already">%1$s ist bereits in deinen Kontakten.</string>
-    <string name="pair_key_err_not_on_relay">Auf dem Relay, das du verwendest, ist niemand mit diesem Schlüssel. Prüfe, ob die Person CarrierPony mit diesem Schlüssel eingerichtet hat.</string>
+    <string name="pair_key_err_not_on_relay">Auf dem Relay, das du verwendest, ist niemand mit diesem Schlüssel. Prüfe, ob die Person CarrierShoebill mit diesem Schlüssel eingerichtet hat.</string>
     <string name="pair_key_err_send">Die Anfrage konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="pair_key_err_file">Diese Datei konnte nicht gelesen werden.</string>
     <string name="pair_sub_request_sent">Anfrage gesendet. Du kannst der Person jetzt schreiben, und sie sieht deine Nachrichten, sobald sie annimmt. Dieser Kontakt ist nicht verifiziert, bis du die Sicherheitsnummer verglichen hast.</string>
@@ -252,21 +252,21 @@
     <string name="onb_connect_body">Kopple dich jetzt mit einem Freund per Einladung, oder mach es jederzeit aus der App heraus.</string>
     <string name="onb_pair_now">Jetzt koppeln</string>
     <string name="onb_done_title">Alles bereit</string>
-    <string name="onb_done_body">Deine Identität ist auf diesem Gerät und einsatzbereit. Willkommen bei CarrierPony.</string>
-    <string name="onb_enter">CarrierPony betreten</string>
+    <string name="onb_done_body">Deine Identität ist auf diesem Gerät und einsatzbereit. Willkommen bei CarrierShoebill.</string>
+    <string name="onb_enter">CarrierShoebill betreten</string>
     <string name="settings_legal">Rechtliches</string>
     <string name="settings_privacy_policy">Datenschutzerklärung</string>
     <string name="settings_terms">Nutzungsbedingungen</string>
-    <string name="exit_q">CarrierPony beenden?</string>
+    <string name="exit_q">CarrierShoebill beenden?</string>
     <string name="exit_body">Möchtest du die App wirklich schließen?</string>
     <string name="exit_confirm">Beenden</string>
     <string name="settings_support">Support</string>
     <string name="settings_send_feedback">Feedback senden</string>
-    <string name="feedback_subject">CarrierPony für Android – Feedback</string>
+    <string name="feedback_subject">CarrierShoebill für Android – Feedback</string>
     <string name="edu_title">So funktioniert die Verschlüsselung</string>
-    <string name="edu_intro">CarrierPony schützt jede Nachricht und jede Datei mit OpenPGP, einem bewährten Verschlüsselungsstandard. Hier erfährst du in einfachen Worten, was das für dich bedeutet.</string>
+    <string name="edu_intro">CarrierShoebill schützt jede Nachricht und jede Datei mit OpenPGP, einem bewährten Verschlüsselungsstandard. Hier erfährst du in einfachen Worten, was das für dich bedeutet.</string>
     <string name="edu_keys_title">Deine Schlüssel</string>
-    <string name="edu_keys_body">Beim Einrichten von CarrierPony erzeugt dein Gerät ein Schlüsselpaar: einen öffentlichen Schlüssel, den du beim Koppeln teilst, und einen privaten Schlüssel, der dein Gerät nie verlässt. Jeder kann eine Nachricht mit deinem öffentlichen Schlüssel verschließen, aber nur dein privater Schlüssel kann sie öffnen.</string>
+    <string name="edu_keys_body">Beim Einrichten von CarrierShoebill erzeugt dein Gerät ein Schlüsselpaar: einen öffentlichen Schlüssel, den du beim Koppeln teilst, und einen privaten Schlüssel, der dein Gerät nie verlässt. Jeder kann eine Nachricht mit deinem öffentlichen Schlüssel verschließen, aber nur dein privater Schlüssel kann sie öffnen.</string>
     <string name="edu_e2e_title">Ende zu Ende, immer</string>
     <string name="edu_e2e_body">Nachrichten und Dateien werden auf deinem Gerät verschlüsselt, bevor sie gesendet werden, und erst auf dem Gerät deines Kontakts entschlüsselt. Das Relay dazwischen leitet nur versiegelte Umschläge weiter und kann sie nicht lesen – wir auch nicht.</string>
     <string name="edu_verify_title">Kontakte verifizieren</string>
@@ -274,7 +274,7 @@
     <string name="edu_practices_title">Gute Gewohnheiten</string>
     <string name="edu_practices_body">Lass die App-Sperre aktiviert. Sichere deine Identität und bewahre die Passphrase an einem sicheren Ort auf. Verifiziere deine Kontakte und teile Einladungen nur über Kanäle, denen du vertraust. Wenn du dein Gerät verlierst, stelle es aus dem Backup wieder her und kopple erneut.</string>
     <string name="edu_more_title">Mehr erfahren?</string>
-    <string name="edu_more_body">Die Kryptografie von CarrierPony basiert auf PGPonyCore, das quelloffen ist – jeder kann genau prüfen, wie die Verschlüsselung funktioniert.</string>
+    <string name="edu_more_body">Die Kryptografie von CarrierShoebill basiert auf PGPonyCore, das quelloffen ist – jeder kann genau prüfen, wie die Verschlüsselung funktioniert.</string>
     <string name="push_channel_name">Nachrichten</string>
     <string name="push_channel_desc">Neue verschlüsselte Nachrichten</string>
     <string name="push_body">Du hast eine neue Nachricht.</string>
@@ -304,9 +304,9 @@
     <string name="export_encrypt">Mit einer Passphrase verschlüsseln</string>
     <string name="export_passphrase">Passphrase</string>
     <string name="export_confirm">Passphrase bestätigen</string>
-    <string name="export_encrypt_note">Die Datei wird mit deiner Passphrase versiegelt, mit derselben Verschlüsselung wie ein Identitäts-Backup, und lässt sich in CarrierPony oder jedem OpenPGP-Tool öffnen. Ohne die Passphrase ist sie nicht lesbar, bewahre sie also sicher auf.</string>
+    <string name="export_encrypt_note">Die Datei wird mit deiner Passphrase versiegelt, mit derselben Verschlüsselung wie ein Identitäts-Backup, und lässt sich in CarrierShoebill oder jedem OpenPGP-Tool öffnen. Ohne die Passphrase ist sie nicht lesbar, bewahre sie also sicher auf.</string>
     <string name="export_plaintext_warning">Die Datei wird als reiner, unverschlüsselter Text gespeichert. Jeder, der sie erhält, kann die gesamte Unterhaltung lesen.</string>
-    <string name="export_expiry_warning">Nachrichten laufen in CarrierPony automatisch ab, eine exportierte Kopie jedoch nicht, sie besteht also über die Ablaufzeit hinaus. Anhänge werden nur mit Namen aufgeführt; ihr Inhalt ist nicht enthalten.</string>
+    <string name="export_expiry_warning">Nachrichten laufen in CarrierShoebill automatisch ab, eine exportierte Kopie jedoch nicht, sie besteht also über die Ablaufzeit hinaus. Anhänge werden nur mit Namen aufgeführt; ihr Inhalt ist nicht enthalten.</string>
     <string name="export_action">Exportieren</string>
     <string name="export_need_passphrase">Gib eine Passphrase ein, um den Export zu verschlüsseln.</string>
     <string name="export_passphrase_mismatch">Die Passphrasen stimmen nicht überein.</string>
@@ -324,8 +324,8 @@
     <string name="group_rename">Gruppe umbenennen</string>
     <string name="group_add_members">Mitglieder hinzufügen</string>
     <string name="group_needs_update_title">Zuerst ist ein Update nötig</string>
-    <string name="group_needs_update_body">Zu dieser Gruppe würde jemand mit einer neuen 4.0-Identität gehören, die ältere Versionen von CarrierPony nicht sehen können. Bitte diese Personen, auf Version 4.0 oder neuer zu aktualisieren: %1$s. Falls sie das schon getan haben, versuche es erneut, sobald sie online waren.</string>
-    <string name="channel_needs_update">Der Admin dieses Kanals nutzt eine ältere Version von CarrierPony. Bitte ihn, auf Version 4.0 oder neuer zu aktualisieren, und abonniere den Kanal dann erneut.</string>
+    <string name="group_needs_update_body">Zu dieser Gruppe würde jemand mit einer neuen 4.0-Identität gehören, die ältere Versionen von CarrierShoebill nicht sehen können. Bitte diese Personen, auf Version 4.0 oder neuer zu aktualisieren: %1$s. Falls sie das schon getan haben, versuche es erneut, sobald sie online waren.</string>
+    <string name="channel_needs_update">Der Admin dieses Kanals nutzt eine ältere Version von CarrierShoebill. Bitte ihn, auf Version 4.0 oder neuer zu aktualisieren, und abonniere den Kanal dann erneut.</string>
     <string name="group_admin">Admin</string>
     <string name="group_remove">Entfernen</string>
     <string name="group_add">Hinzufügen</string>
@@ -340,20 +340,20 @@
     <string name="settings_relay">Relay</string>
     <string name="relay_server">Relay-Server</string>
     <string name="relay_custom">Benutzerdefiniert</string>
-    <string name="relay_default">Standard</string>
+    <string name="relay_default">Not configured</string>
     <string name="relay_current">Aktuelles Relay</string>
     <string name="relay_custom_section">Benutzerdefiniertes Relay</string>
     <string name="relay_test">Verbindung testen</string>
     <string name="relay_reachable">Relay erreichbar und spricht das Protokoll</string>
     <string name="relay_bad_url">Gib eine gültige https://-Adresse ein</string>
     <string name="relay_unreachable">Nicht erreichbar: %1$s</string>
-    <string name="relay_footer">Muss eine https-Adresse sein. Du kannst nur mit Personen Nachrichten austauschen, deren App auf dasselbe Relay zeigt. Wechsle also, bevor du dich koppelst, oder kopple dich danach neu. Ein selbst gehostetes Relay kann keine Push-Mitteilungen senden, daher erhältst du Nachrichten, während CarrierPony geöffnet ist.</string>
+    <string name="relay_footer">Muss eine https-Adresse sein. Du kannst nur mit Personen Nachrichten austauschen, deren App auf dasselbe Relay zeigt. Wechsle also, bevor du dich koppelst, oder kopple dich danach neu. Ein selbst gehostetes Relay kann keine Push-Mitteilungen senden, daher erhältst du Nachrichten, während CarrierShoebill geöffnet ist.</string>
     <string name="relay_use">Dieses Relay verwenden</string>
-    <string name="relay_reset">Auf CarrierPony-Relay zurücksetzen</string>
+    <string name="relay_reset">Clear relay address</string>
     <string name="relay_use_q">Dieses Relay verwenden?</string>
-    <string name="relay_switch_body">Beende CarrierPony und öffne es erneut, um dich mit dem neuen Relay zu verbinden. Deine Identität bleibt auf diesem Gerät, aber du musst dich auf dem neuen Relay erneut mit deinen Kontakten koppeln.</string>
+    <string name="relay_switch_body">Beende CarrierShoebill und öffne es erneut, um dich mit dem neuen Relay zu verbinden. Deine Identität bleibt auf diesem Gerät, aber du musst dich auf dem neuen Relay erneut mit deinen Kontakten koppeln.</string>
     <string name="relay_saved">Relay gespeichert</string>
-    <string name="relay_saved_body">Beende CarrierPony und öffne es erneut, damit die Änderung wirksam wird.</string>
+    <string name="relay_saved_body">Beende CarrierShoebill und öffne es erneut, damit die Änderung wirksam wird.</string>
 
     <!-- Relay setup during onboarding -->
     <string name="relay_onb_use">Einen eigenen Relay verwenden</string>
@@ -367,8 +367,8 @@
 
     <!-- Push gateway opt-in -->
     <string name="relay_push_header">Push-Mitteilungen</string>
-    <string name="relay_push_toggle">CarrierPonys Push-Dienst verwenden</string>
-    <string name="relay_push_notice">Ein selbst gehostetes Relay kann keine Push-Mitteilungen senden. Aktiviere dies, um stattdessen über CarrierPonys Push-Dienst geweckt zu werden. Er erhält nur ein Signal, dass eine Nachricht wartet, nie den Absender oder die Nachricht. Ausgeschaltet erhältst du Nachrichten, wenn die App geöffnet ist.</string>
+    <string name="relay_push_toggle">CarrierShoebills Push-Dienst verwenden</string>
+    <string name="relay_push_notice">Ein selbst gehostetes Relay kann keine Push-Mitteilungen senden. Aktiviere dies, um stattdessen über CarrierShoebills Push-Dienst geweckt zu werden. Er erhält nur ein Signal, dass eine Nachricht wartet, nie den Absender oder die Nachricht. Ausgeschaltet erhältst du Nachrichten, wenn die App geöffnet ist.</string>
     <string name="settings_account_sub">Profil, Kopplung, Backup, App-Sperre</string>
     <string name="settings_relay_sub">Relay wählen oder selbst hosten</string>
     <string name="settings_more_from">Mehr von NorseHorse</string>
@@ -384,7 +384,7 @@
     <string name="settings_sub_stegpony">Nachrichten in Fotos verstecken</string>
     <string name="settings_pony_family">Die ganze Pony-Familie ansehen</string>
     <string name="settings_pony_family_sub">Jede NorseHorse-App an einem Ort</string>
-    <string name="settings_source_repo">CarrierPony auf GitHub</string>
+    <string name="settings_source_repo">CarrierShoebill auf GitHub</string>
     <string name="settings_source_core">Prüfbarer Krypto-Kern</string>
     <string name="chat_sealed">Versiegelt</string>
     <string name="chat_standard">Standard</string>
@@ -402,7 +402,7 @@
     <string name="accounts_add_limit">Getrennte Konten halten ihre Nachrichten und Kontakte auf diesem Gerät auseinander. Sie verbergen vor dem Relay nicht, dass beide vom selben Gerät und Netzwerk stammen, sodass jemand, der das Relay beobachtet, trotzdem erkennen könnte, dass sie verknüpft sind.</string>
     <string name="accounts_continue">Weiter</string>
     <string name="settings_lan_title">Lokales Netzwerk</string>
-    <string name="settings_lan_sub">CarrierPony-Geräte in der Nähe</string>
+    <string name="settings_lan_sub">CarrierShoebill-Geräte in der Nähe</string>
     <string name="settings_lan_direct">Direkt in diesem Netzwerk</string>
     <string name="settings_lan_reachable">Direkt erreichbare Kontakte</string>
     <string name="settings_lan_direct_sub">Erreiche Kontakte in diesem WLAN ohne das Relay. Dabei wird deine lokale IP-Adresse einem Kontakt mitgeteilt, den du direkt anschreibst. Aus lässt alles über das Relay laufen.</string>
@@ -469,12 +469,12 @@
     <string name="notif_heading_mode">So wirst du benachrichtigt</string>
     <string name="notif_mode_fcm">Neue Nachrichten kommen als Push über Firebase Cloud Messaging von Google an. Google sieht, dass etwas angekommen ist, aber nie, wer es gesendet hat oder was darin steht.</string>
     <string name="notif_mode_up">Neue Nachrichten kommen als Push über %1$s an, sobald sie gesendet werden.</string>
-    <string name="notif_mode_pending">Warten, bis %1$s fertig eingerichtet ist. Bis dahin sucht CarrierPony im Hintergrund nach neuen Nachrichten.</string>
-    <string name="notif_mode_check">Solange CarrierPony geschlossen ist, sucht die App etwa alle 15 Minuten nach neuen Nachrichten. Android kann diesen Abstand verlängern, um Akku zu sparen, daher kann eine Benachrichtigung erst einige Zeit nach der Nachricht kommen.</string>
+    <string name="notif_mode_pending">Warten, bis %1$s fertig eingerichtet ist. Bis dahin sucht CarrierShoebill im Hintergrund nach neuen Nachrichten.</string>
+    <string name="notif_mode_check">Solange CarrierShoebill geschlossen ist, sucht die App etwa alle 15 Minuten nach neuen Nachrichten. Android kann diesen Abstand verlängern, um Akku zu sparen, daher kann eine Benachrichtigung erst einige Zeit nach der Nachricht kommen.</string>
     <string name="notif_heading_service">Push-Dienst</string>
     <string name="notif_option_none">Keiner, im Hintergrund prüfen</string>
     <string name="notif_none_installed">Es ist kein UnifiedPush-Distributor installiert. Installiere einen, etwa Sunup oder ntfy, um Benachrichtigungen zu erhalten, sobald Nachrichten ankommen.</string>
-    <string name="notif_gateway_needed">Dein Relay kann selbst keine Push-Mitteilungen senden. Aktiviere Push-Mitteilungen in den Einstellungen unter Relay, um UnifiedPush damit zu nutzen. Bis dahin prüft CarrierPony im Hintergrund.</string>
+    <string name="notif_gateway_needed">Dein Relay kann selbst keine Push-Mitteilungen senden. Aktiviere Push-Mitteilungen in den Einstellungen unter Relay, um UnifiedPush damit zu nutzen. Bis dahin prüft CarrierShoebill im Hintergrund.</string>
     <string name="notif_privacy_up">Der UnifiedPush-Server erfährt, wann dieses Gerät eine Nachricht erhält, aber nie, wer sie gesendet hat oder was darin steht. Mit einem eigenen Server bleibt auch das bei dir.</string>
     <string name="notif_system_settings">Systemeinstellungen für Benachrichtigungen</string>
     <plurals name="group_members_count">

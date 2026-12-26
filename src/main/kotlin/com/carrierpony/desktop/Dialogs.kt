@@ -1,5 +1,5 @@
 // Dialogs.kt
-// CarrierPony Desktop. D11: every modal in the app, on BrandDialog. Pairing (invite with QR and
+// CarrierShoebill Desktop. D11: every modal in the app, on BrandDialog. Pairing (invite with QR and
 // paste), picking a contact for a new message, new group and channel, joining a channel, members,
 // safety number, nickname, the generic confirm, adding an account, exporting a backup, and the
 // legal texts. From the phones' 4.0: adding a contact by public key, reviewing contact requests,
@@ -711,9 +711,11 @@ fun ImportKeyDialog(controller: AppController, onClose: () -> Unit) {
 fun AddAccountDialog(controller: AppController, onClose: () -> Unit, startFromBackup: Boolean = false) {
     val ui = rememberCoroutineScope()
     val error by controller.error.collectAsState()
+    val form = remember { KeyForm() }
     var fromBackup by remember { mutableStateOf(startFromBackup) }
     var name by remember { mutableStateOf("") }
     var blob by remember { mutableStateOf("") }
+    var keyPass by remember { mutableStateOf("") }
     var backupPassphrase by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { controller.clearError() }
@@ -722,9 +724,9 @@ fun AddAccountDialog(controller: AppController, onClose: () -> Unit, startFromBa
         title = tr("accounts_add"),
         confirmButton = {
             if (!fromBackup) {
-                BrandButton(enabled = !busy, onClick = { busy = true; ui.launch { if (controller.addAccount(name)) onClose() else busy = false } }) { Text(tr("onb_create")) }
+                BrandButton(enabled = !busy && form.valid, onClick = { busy = true; ui.launch { if (controller.addAccount(name,form.options())) onClose() else busy = false } }) { Text(tr("onb_create")) }
             } else {
-                BrandButton(enabled = !busy && blob.isNotBlank(), onClick = { busy = true; ui.launch { if (controller.addAccountFromBackup(blob, backupPassphrase)) onClose() else busy = false } }) { Text(tr("restore_button")) }
+                BrandButton(enabled = !busy && blob.isNotBlank(), onClick = { busy = true; ui.launch { if (controller.addAccountFromBackup(blob, backupPassphrase, keyPass)) onClose() else busy = false } }) { Text(tr("restore_button")) }
             }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(tr("common_cancel")) } }
@@ -736,10 +738,12 @@ fun AddAccountDialog(controller: AppController, onClose: () -> Unit, startFromBa
                 OutlinedButton(onClick = { fromBackup = true; controller.clearError() }, enabled = !fromBackup) { Text(tr("onb_restore")) }
             }
             if (!fromBackup) {
+                KeyFields(form)
                 OutlinedTextField(name, { name = it }, label = { Text(tr("onb_name_optional")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             } else {
                 OutlinedTextField(blob, { blob = it }, label = { Text(tr("d_backup_label")) }, modifier = Modifier.fillMaxWidth().height(140.dp))
-                SecretField(backupPassphrase, { backupPassphrase = it }, tr("backup_passphrase"), onEnter = {})
+                SecretInput(keyPass, {keyPass=it}, tr("cs_pass"))
+            SecretField(backupPassphrase, { backupPassphrase = it }, tr("backup_passphrase"), onEnter = {})
                 HelpText(tr("d_restore_one_device"))
             }
             ErrorText(error)

@@ -28,7 +28,8 @@ import kotlin.io.encoding.Base64
 class RelayClient(
     baseURL: String,
     private val crypto: CryptoEngine,
-    private val deviceID: String
+    private val deviceID: String,
+    private val invite: String = ""
 ) {
 
     private val baseURL: String = baseURL.trimEnd('/')
@@ -46,6 +47,7 @@ class RelayClient(
         body.put("nonce", nonce)
         body.put("sig", sig)
         if (label != null) body.put("label", label)
+        if (invite.isNotEmpty()) body.put("invite",invite)
         post("/v1/register-device", body)
     }
 
@@ -163,6 +165,7 @@ class RelayClient(
         if (!wakeToken.isNullOrEmpty()) body.put("wake_token", wakeToken)
         body.put("ts", ts)
         body.put("auth", MailboxCrypto.deviceAuth(deviceKey, "register", sealedDeviceId, ts))
+        if (invite.isNotEmpty()) body.put("invite",invite)
         post("/v1/sealed/register-device", body)
     }
 
@@ -210,6 +213,12 @@ class RelayClient(
         return post("/v1/sealed/ack", body).optInt("deleted", 0)
     }
 
+    suspend fun startBlob(size: Long) = post("/v1/blob/start",authBody().put("size",size))
+    suspend fun putBlob(id: String, write: String, index: Int, data: ByteArray) =
+        post("/v1/blob/put",JSONObject().put("id",id).put("write",write).put("index",index).put("data",Base64.Default.encode(data)))
+    suspend fun getBlob(id: String, index: Int): ByteArray =
+        Base64.Default.decode(post("/v1/blob/get", JSONObject().put("id",id).put("index",index)).getString("data"))
+
     private suspend fun challenge(fpr: String): String {
         val body = JSONObject().put("fpr", fpr)
         return post("/v1/challenge", body).getString("nonce")
@@ -228,9 +237,11 @@ class RelayClient(
     // ── Transport ──────────────────────────────────────────────────────
 
     private suspend fun post(path: String, body: JSONObject): JSONObject = withContext(Dispatchers.IO) {
+        if (baseURL.isBlank()) throw RelayException(-1, "relay_required")
         val connection = URL(baseURL + path).openConnection() as? HttpURLConnection
             ?: throw RelayException(-1, "bad_url")
         try {
+            connection.instanceFollowRedirects = false
             connection.requestMethod = "POST"
             connection.setRequestProperty("Content-Type", "application/json")
             connection.connectTimeout = CONNECT_TIMEOUT_MS
@@ -240,7 +251,18 @@ class RelayClient(
 
             val status = connection.responseCode
             val data = (if (status == 200) connection.inputStream else connection.errorStream)
-                ?.use { it.readBytes() } ?: ByteArray(0)
+                ?.use { input ->
+                    val out = java.io.ByteArrayOutputStream()
+                    val buffer = ByteArray(65536)
+                    val limit = if (path.startsWith("/v1/blob/")) 3 * 1024 * 1024 else 64 * 1024 * 1024
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        if (out.size() + count > limit) throw RelayException(413,"too_large")
+                        out.write(buffer,0,count)
+                    }
+                    out.toByteArray()
+                } ?: ByteArray(0)
             if (status != 200) {
                 val code = try {
                     JSONObject(String(data, Charsets.UTF_8)).optString("error").takeIf { it.isNotEmpty() }

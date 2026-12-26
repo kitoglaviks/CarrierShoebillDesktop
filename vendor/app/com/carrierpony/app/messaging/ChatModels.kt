@@ -27,7 +27,9 @@ data class ChatMessage(
     val isRead: Boolean,
     // True when this message was delivered/received over the local network
     // (LAN-direct) rather than fetched from the relay. Drives a subtle indicator.
-    val viaLan: Boolean = false
+    val viaLan: Boolean = false,
+    val replyTo: String? = null,
+    val reactions: Map<String, Reaction> = emptyMap()
 ) {
 
     // Attachment bytes live on disk (see AttachmentStore); the message only
@@ -40,7 +42,7 @@ data class ChatMessage(
         val size: Long,
         val localPath: String
     ) {
-        val isImage: Boolean get() = mime.startsWith("image/")
+        val isImage: Boolean get() = mime.startsWith("image/") && !localPath.endsWith(".parts")
     }
 }
 

@@ -1,5 +1,5 @@
 // Attachments.kt
-// CarrierPony Desktop. Everything about files that is not drawing: turning dropped, picked or
+// CarrierShoebill Desktop. Everything about files that is not drawing: turning dropped, picked or
 // pasted things into outgoing attachments, saving received ones without ever overwriting, and
 // making thumbnails. No Compose imports, so it is unit-tested; Gui.kt only calls it.
 //
@@ -39,11 +39,17 @@ object Attachments {
             total += Files.size(p)
         }
         if (total > AppConfig.maxAttachmentBytes) throw Rejected(tooLarge())
+        var inlineBudget = (2097152L - alreadyPending).coerceAtLeast(0L)
         return paths.map { p ->
+            val length = Files.size(p)
+            val inline = length <= inlineBudget
+            if (inline) inlineBudget -= length
             OutgoingMessage.Attachment(
                 filename = AttachmentStore.sanitize(p.fileName.toString()),
                 mime = mimeOf(p),
-                data = Files.readAllBytes(p)
+                data = if (!inline) byteArrayOf() else Files.readAllBytes(p),
+                length = length,
+                open = if (!inline) ({ Files.newInputStream(p) }) else null
             )
         }
     }
@@ -90,10 +96,12 @@ object Attachments {
      *  when that exists. Never overwrites. Returns the file written, or null when the stored
      *  bytes are gone or will not open. */
     fun saveTo(attachment: ChatMessage.Attachment, dir: Path): Path? {
-        val bytes = AttachmentStore.data(attachment.localPath) ?: return null
+        if (!AttachmentStore.file(attachment.localPath).exists()) return null
         Files.createDirectories(dir)
         val target = uniqueName(dir, AttachmentStore.sanitize(attachment.filename))
-        Files.write(target, bytes, java.nio.file.StandardOpenOption.CREATE_NEW)
+        Files.newOutputStream(target,java.nio.file.StandardOpenOption.CREATE_NEW).use {
+            try { AttachmentStore.copyTo(attachment.localPath,it) } catch (e: Exception) { Files.deleteIfExists(target); return null }
+        }
         return target
     }
 

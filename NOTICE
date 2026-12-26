@@ -1,3 +1,18 @@
+CarrierShoebill is an independent fork of CarrierPonyDesktop.
+Original source https://github.com/norsehorse-dev/CarrierPonyDesktop/tree/27b2d635b5a6b09d34281a31b8d2effdaa64ad1a
+Original authors and license notices are retained. Licensed under Apache-2.0.
+
+This distribution includes selected and adapted Kotlin sources from PGPonyAndroid,
+Copyright 2026 NorseHorse. See LICENSE-PGPonyAndroid.
+https://github.com/norsehorse-dev/PGPonyAndroid/tree/4f0a25daecdc970a36bbb17e54c1a8e1be1bc905
+
+Modified by the CarrierShoebill fork in 2026. Changes include OpenPGP identity
+profiles and verification, encrypted chat extensions and attachment transport,
+relay configuration, packaging and project-specific user interface or server policy.
+No affiliation with or endorsement by the upstream authors is implied.
+
+--- Original project notice ---
+
 CarrierPony Desktop
 Copyright 2026 Kevin Stewart
 

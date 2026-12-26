@@ -1,5 +1,5 @@
 // UpdateCheck.kt
-// CarrierPony Desktop. D11: "is there a newer version" against carrierpony.com.
+// CarrierShoebill Desktop. D11: "is there a newer version" against carrierpony.com.
 //
 // This is the only outbound request the app makes that the user did not ask for, so the posture
 // is stated rather than inferred:
@@ -30,7 +30,7 @@ import java.net.URL
 object UpdateCheck {
 
     /** Hardcoded constant, never built from remote data. */
-    const val MANIFEST_URL = "https://carrierpony.com/downloads/desktop.json"
+    const val MANIFEST_URL = "https://raw.githubusercontent.com/kitoglaviks/CarrierShoebillDesktop/main/desktop.json"
 
     private const val KEY_ENABLED = "cp.desktop.updateCheck"
     private const val KEY_LAST_MS = "cp.desktop.updateCheck.lastMs"

@@ -1,5 +1,5 @@
 // MessagesScreen.kt
-// CarrierPony Desktop. D11: the Messages destination. A list pane on the left (the phone's inbox:
+// CarrierShoebill Desktop. D11: the Messages destination. A list pane on the left (the phone's inbox:
 // account switcher, compose button, the big title, gradient avatars, verified ticks, coral unread
 // pills) and the open conversation on the right (avatar, name, lock and fingerprint tail in the
 // header; coral outgoing and grey incoming bubbles with time and tick under each; day separators;
@@ -16,6 +16,8 @@
 
 package com.carrierpony.desktop
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.ContextMenuArea
 import androidx.compose.foundation.ContextMenuItem
 import androidx.compose.foundation.Image
@@ -201,7 +203,7 @@ fun MessagesScreen(controller: AppController, session: DesktopSession, accounts:
                     onJoinChannel = { joiningChannel = true }
                 )
             }
-            TabTitle("CarrierPony", modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small))
+            TabTitle("CarrierShoebill", modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small))
             if (lastError != null) {
                 Row(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Medium, vertical = Spacing.Tight), verticalAlignment = Alignment.CenterVertically) {
                     StatusStrip(lastError ?: "", error = true, modifier = Modifier.weight(1f))
@@ -425,8 +427,13 @@ private fun ConversationPane(session: DesktopSession, contact: Contact, conversa
         conversation?.let { c -> withContext(Dispatchers.Default) { session.store.markRead(c.threadID) } }
     }
 
+    val replies = remember(contact.fingerprint.hex) { ThreadActions() }
+    val actionsFor = threadActions(contact.fingerprint.hex, messages, session.store, replies, listState) { original ->
+        line.indexOfFirst { it is TimelineItem.Msg && it.message.id == original.id }
+    }
     val composer = rememberComposer(contact.fingerprint.hex, drops, canPost = true, store = session.store, draftKey = ChatStore.draftKey(contact.fingerprint)) { text, files ->
-        ui.launch { withContext(Dispatchers.Default) { session.store.send(text = text, attachments = files, to = contact) } }
+        val target = replies.takeReply()
+        ui.launch { withContext(Dispatchers.Default) { session.store.send(replyTo = target, text = text, attachments = files, to = contact) } }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -481,7 +488,7 @@ private fun ConversationPane(session: DesktopSession, contact: Contact, conversa
                         when (item) {
                             is TimelineItem.Day -> DaySeparator(dayLabelText(item.start))
                             is TimelineItem.Msg -> MessageRow(
-                                item.message,
+                                item.message, actions = actionsFor(item.message, true),
                                 senderName = null,
                                 onDeleteForMe = { ui.launch { withContext(Dispatchers.Default) { session.store.deleteLocally(item.message.id) } } },
                                 onDeleteForEveryone = if (item.message.direction == MessageDirection.OUTGOING) {
@@ -493,6 +500,8 @@ private fun ConversationPane(session: DesktopSession, contact: Contact, conversa
                 }
             }
         }
+        ClassicalWarning(listOf(contact.publicKey.armored))
+        ReplyStrip(messages.firstOrNull { it.id == replies.replyId }, { replies.takeReply() }, true)
         Composer(composer, placeholder = tr("chat_placeholder"))
     }
 
@@ -553,8 +562,13 @@ private fun GroupPane(session: DesktopSession, group: ChatGroup, messages: List<
         withContext(Dispatchers.Default) { session.store.markGroupRead(group.groupID) }
     }
 
+    val replies = remember(group.groupID) { ThreadActions() }
+    val actionsFor = threadActions(group.groupID, sorted, session.store, replies, listState) { original ->
+        line.indexOfFirst { it is TimelineItem.Msg && it.message.id == original.id }
+    }
     val composer = rememberComposer(group.groupID, drops, canPost = canPost, store = session.store, draftKey = ChatStore.groupDraftKey(group.groupID)) { text, files ->
-        ui.launch { withContext(Dispatchers.Default) { session.store.sendGroupMessage(group.groupID, text ?: "", files) } }
+        val target = replies.takeReply()
+        ui.launch { withContext(Dispatchers.Default) { session.store.sendGroupMessage(group.groupID, text ?: "", files, target) } }
     }
 
     val subtitle = if (group.isChannel) {
@@ -601,7 +615,7 @@ private fun GroupPane(session: DesktopSession, group: ChatGroup, messages: List<
                         when (item) {
                             is TimelineItem.Day -> DaySeparator(dayLabelText(item.start))
                             is TimelineItem.Msg -> MessageRow(
-                                item.message,
+                                item.message, actions = actionsFor(item.message, canPost && (!group.isChannel || group.isAdmin(item.message.peer))),
                                 senderName = if (item.message.direction == MessageDirection.INCOMING) nameOf(item.message.peer) else null,
                                 onDeleteForMe = { ui.launch { withContext(Dispatchers.Default) { session.store.deleteLocally(item.message.id) } } },
                                 onDeleteForEveryone = null
@@ -614,6 +628,8 @@ private fun GroupPane(session: DesktopSession, group: ChatGroup, messages: List<
         if (!canPost) {
             Text(tr("channel_readonly"), modifier = Modifier.padding(Spacing.Large), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
+            ClassicalWarning(group.members.filter { it.fingerprint != session.store.identityFingerprint }.map { it.armoredPublicKey })
+            ReplyStrip(sorted.firstOrNull { it.id == replies.replyId }, { replies.takeReply() }, true)
             Composer(composer, placeholder = if (group.isChannel) tr("d_channel_placeholder") else tr("chat_placeholder"))
         }
     }
@@ -648,9 +664,12 @@ private fun DaySeparator(label: String) {
 }
 
 @Composable
-private fun MessageRow(message: ChatMessage, senderName: String?, onDeleteForMe: () -> Unit, onDeleteForEveryone: (() -> Unit)?) {
+private fun MessageRow(message: ChatMessage, actions: Interactions, senderName: String?, onDeleteForMe: () -> Unit, onDeleteForEveryone: (() -> Unit)?) {
     val outgoing = message.direction == MessageDirection.OUTGOING
+    var picker by remember { mutableStateOf(false) }
     val items = buildList {
+        actions.reply?.let { add(ContextMenuItem(tr("cs_reply"), it)) }
+        add(ContextMenuItem(tr("cs_react")) { picker = true })
         message.text?.takeIf { it.isNotEmpty() }?.let { text -> add(ContextMenuItem(tr("common_copy")) { copyToClipboard(text) }) }
         add(ContextMenuItem(tr("chat_delete_for_me"), onDeleteForMe))
         if (onDeleteForEveryone != null) add(ContextMenuItem(tr("chat_delete_for_everyone"), onDeleteForEveryone))
@@ -658,11 +677,15 @@ private fun MessageRow(message: ChatMessage, senderName: String?, onDeleteForMe:
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         if (outgoing) Spacer(Modifier.weight(1f).widthIn(min = 48.dp))
         ContextMenuArea(items = { items }) {
-            Column(horizontalAlignment = if (outgoing) Alignment.End else Alignment.Start, modifier = Modifier.widthIn(max = 560.dp)) {
+            Column(horizontalAlignment = if (outgoing) Alignment.End else Alignment.Start, modifier = Modifier.widthIn(max = 560.dp).interaction(actions)
+                .pointerInput(message.id) { detectTapGestures(onDoubleTap={actions.react("👍")}) }) {
+                DropdownMenu(picker, {picker = false}) { Emojis(actions) {picker = false} }
                 if (senderName != null) {
                     Text(senderName, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = Brand.Accent, modifier = Modifier.padding(start = 6.dp, bottom = 2.dp))
                 }
+                ReplyStrip(actions.target, { actions.target?.let(actions.jump) })
                 Bubble(message, outgoing)
+                ReactionBar(message, actions)
                 Metadata(message, outgoing)
             }
         }
@@ -815,7 +838,7 @@ class ComposerState(
     var pending by mutableStateOf<List<OutgoingMessage.Attachment>>(emptyList())
     var notice by mutableStateOf<String?>(null)
 
-    fun pendingBytes(): Long = pending.sumOf { it.data.size.toLong() }
+    fun pendingBytes(): Long = pending.sumOf { it.length }
 
     fun queue(more: List<OutgoingMessage.Attachment>) { pending = pending + more; notice = null }
 
@@ -963,7 +986,7 @@ private fun PendingChip(attachment: OutgoingMessage.Attachment, onRemove: () -> 
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 10.dp, top = 4.dp, bottom = 4.dp)) {
             Column {
                 Text(attachment.filename, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp))
-                Text(UiFormat.sizeLabel(attachment.data.size.toLong()), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(UiFormat.sizeLabel(attachment.length), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onClick = onRemove, modifier = Modifier.size(28.dp)) {
                 Icon(Icons.Filled.Close, contentDescription = tr("common_remove"), modifier = Modifier.size(14.dp))

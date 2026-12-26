@@ -135,7 +135,7 @@ class CPContactKeyTest {
     }
 
     @Test
-    fun aKeyOfAnotherKindIsUnsupported() {
+    fun classicalX25519ContactIsUsableWithWarning() {
         // Ed25519 with an X25519 subkey in the v6 format, made by another
         // implementation: a real key, but with no ML-KEM subkey to encrypt to.
         val generator = OpenPGPKeyGenerator(BcOpenPGPImplementation(), PublicKeyPacket.VERSION_6, false, Date())
@@ -145,7 +145,8 @@ class CPContactKeyTest {
             .addUserId("Other <other@example.com>")
             .build()
         val publicBytes = PGPPublicKeyRing(other.getPGPSecretKeyRing().publicKeys.asSequence().toList()).encoded
-        assertEquals(CPContactKey.Result.Unsupported, CPContactKey.inspect(publicBytes))
+        val contact = usable(CPContactKey.inspect(publicBytes))
+        assertFalse(ShoebillKeys.quantum(contact.armoredPublicKey))
     }
 
     @Test

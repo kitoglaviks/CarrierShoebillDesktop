@@ -1,10 +1,10 @@
 // Gui.kt
-// CarrierPony Desktop. The window: tray, theme, the gated screens (first run, unlock, identity)
+// CarrierShoebill Desktop. The window: tray, theme, the gated screens (first run, unlock, identity)
 // and the main frame with its navigation rail. Every decision (passphrase rules, unlock, identity,
 // pairing, sending) lives in plain Kotlin classes that are unit-tested without a window.
 //
 // D11 rebuilt the window on the phone app's look: a rail with Messages, Files and Settings,
-// the CarrierPony palette from Theme.kt, the widgets from Brand.kt, and every string through
+// the CarrierShoebill palette from Theme.kt, the widgets from Brand.kt, and every string through
 // tr(). The screens themselves live in MessagesScreen.kt, FilesScreen.kt and SettingsScreen.kt;
 // the modals in Dialogs.kt.
 
@@ -67,7 +67,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Notification
 import androidx.compose.ui.window.Tray
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
@@ -90,7 +89,6 @@ import java.awt.dnd.DropTargetDropEvent
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Path
-import java.util.concurrent.atomic.AtomicReference
 import javax.imageio.ImageIO
 
 /** Settings for the parts of the tree that need one (the Save button's downloads folder). */
@@ -107,8 +105,7 @@ fun cmdGui(startHidden: Boolean = false, instance: SingleInstance? = null) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     // The tray does not exist until the composition does; the controller is built first. This
     // holder bridges the two: the controller notifies through it, the tray fills it in.
-    val trayNotifier = AtomicReference<((String, String) -> Unit)?>(null)
-    val controller = AppController(Config.dataDir, appScope, notifier = { title, body -> trayNotifier.get()?.invoke(title, body) })
+    val controller = AppController(Config.dataDir, appScope)
     // Language, theme and the update-check switch are read before the first frame, so the window
     // never renders one English frame and then swaps.
     I18n.attach(controller.prefs)
@@ -142,14 +139,11 @@ fun cmdGui(startHidden: Boolean = false, instance: SingleInstance? = null) {
 
         if (isTraySupported) {
             val trayState = rememberTrayState()
-            LaunchedEffect(trayState) {
-                trayNotifier.set { title, body -> trayState.sendNotification(Notification(title, body, Notification.Type.Info)) }
-            }
             val icon = remember(unread) { trayIcon(unread).toPainter() }
             Tray(
                 icon = icon,
                 state = trayState,
-                tooltip = if (unread > 0) tr("d_tray_tooltip_unread", unread) else "CarrierPony",
+                tooltip = if (unread > 0) tr("d_tray_tooltip_unread", unread) else "CarrierShoebill",
                 onAction = { visible = true },
                 menu = {
                     Item(tr("d_tray_open"), onClick = { visible = true })
@@ -163,7 +157,7 @@ fun cmdGui(startHidden: Boolean = false, instance: SingleInstance? = null) {
         Window(
             visible = visible,
             onCloseRequest = { if (controller.settings.closeToTray && isTraySupported) visible = false else quit() },
-            title = if (unread > 0) "CarrierPony ($unread)" else "CarrierPony",
+            title = if (unread > 0) "CarrierShoebill ($unread)" else "CarrierShoebill",
             icon = windowIcon,
             state = rememberWindowState(width = 1080.dp, height = 720.dp)
         ) {
@@ -253,6 +247,16 @@ private fun fileDropTarget(onFiles: (List<Path>) -> Unit): DropTarget = object :
 private fun Root(controller: AppController, drops: MutableStateFlow<List<Path>>) {
     val stage by controller.stage.collectAsState()
     val error by controller.error.collectAsState()
+    var relayReady by remember { mutableStateOf(com.carrierpony.app.AppConfig.relayBaseURL().isNotBlank()) }
+    if (!relayReady && (stage is AppController.Stage.NeedsIdentity || stage is AppController.Stage.NeedsVault)) {
+        RelaySetup { url, code ->
+            if (com.carrierpony.app.AppConfig.setRelayBaseURL(url)) {
+                com.carrierpony.app.AppConfig.invite = code
+                relayReady = true
+            }
+        }
+        return
+    }
     when (val s = stage) {
         is AppController.Stage.NeedsVault -> FirstRunScreen(controller, error)
         is AppController.Stage.Locked -> UnlockScreen(controller, error)
@@ -339,10 +343,12 @@ private fun IdentityScreen(controller: AppController, error: String?) {
     var importing by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     var blob by remember { mutableStateOf("") }
+    var keyPass by remember { mutableStateOf("") }
     var backupPassphrase by remember { mutableStateOf("") }
     var armoredKey by remember { mutableStateOf("") }
     var keyPassphrase by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    val form = remember { KeyForm() }
     Gate(tr("onb_setup_title")) {
         if (importing) {
             ImportKeyFields(controller, armoredKey, { armoredKey = it; controller.clearError() }, keyPassphrase, { keyPassphrase = it })
@@ -355,7 +361,8 @@ private fun IdentityScreen(controller: AppController, error: String?) {
             HelpText(tr("d_identity_body"))
             OutlinedTextField(name, { name = it }, label = { Text(tr("onb_name_optional")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             ErrorText(error)
-            BrandButton(onClick = { busy = true; ui.launch { controller.createIdentity(name); busy = false } }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+            KeyFields(form)
+            BrandButton(onClick = { busy = true; ui.launch { controller.createIdentity(name,form.options()); busy = false } }, enabled = !busy && form.valid, modifier = Modifier.fillMaxWidth()) {
                 Text(if (busy) tr("d_working") else tr("onb_create"))
             }
             TextButton(onClick = { controller.clearError(); restoring = true }) { Text(tr("onb_restore")) }
@@ -364,9 +371,10 @@ private fun IdentityScreen(controller: AppController, error: String?) {
             HelpText(tr("restore_body"))
             HelpText(tr("d_restore_one_device"))
             OutlinedTextField(blob, { blob = it }, label = { Text(tr("d_backup_label")) }, modifier = Modifier.fillMaxWidth().height(160.dp))
+            SecretInput(keyPass, {keyPass=it}, tr("cs_pass"))
             SecretField(backupPassphrase, { backupPassphrase = it }, tr("backup_passphrase"), onEnter = {})
             ErrorText(error)
-            BrandButton(onClick = { busy = true; ui.launch { controller.restoreBackup(blob, backupPassphrase); busy = false } }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+            BrandButton(onClick = { busy = true; ui.launch { controller.restoreBackup(blob, backupPassphrase, keyPass); busy = false } }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                 Text(if (busy) tr("d_working") else tr("restore_button"))
             }
             TextButton(onClick = { controller.clearError(); restoring = false }) { Text(tr("d_identity_create_instead")) }
@@ -393,6 +401,19 @@ private val RAIL_WIDTH = 92.dp
 @Composable
 private fun MainWindow(controller: AppController, session: DesktopSession, accounts: DesktopAccounts, drops: MutableStateFlow<List<Path>>) {
     val ui = remember(session) { MainUiState() }
+    var reaction by remember(session) { mutableStateOf<String?>(null) }
+    val notice = tr("cs_notice")
+    LaunchedEffect(session) {
+        session.store.reactionNotices.collect { (name, emoji) -> reaction = "$name $notice $emoji" }
+    }
+    reaction?.let { text ->
+        LaunchedEffect(text) { kotlinx.coroutines.delay(3000); reaction = null }
+        androidx.compose.ui.window.Popup(alignment = Alignment.TopCenter, onDismissRequest={reaction=null}) {
+            androidx.compose.material3.Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) {
+                Text(text,Modifier.padding(16.dp))
+            }
+        }
+    }
     val unread by controller.unread.collectAsState()
 
     Row(modifier = Modifier.fillMaxSize()) {

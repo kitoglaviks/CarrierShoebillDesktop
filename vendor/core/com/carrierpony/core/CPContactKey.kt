@@ -62,6 +62,13 @@ object CPContactKey {
     fun inspect(input: ByteArray): Result {
         if (input.isEmpty() || input.size > MAX_INPUT_BYTES) return Result.NotAKey
         val binary = binary(input) ?: return if (looksPrivate(input)) Result.SecretKey else Result.NotAKey
+        val facade = com.pgpony.android.crypto.pqc.CompositeKeyFacade
+        if (runCatching { facade.hasSecret(binary) }.getOrDefault(false)) return Result.SecretKey
+        if (runCatching { facade.isCompositePrimary(binary) || facade.hasV4Algo35Subkey(binary) }.getOrDefault(false)) {
+            val fp = CPKeyInfo.primaryFingerprint(binary) ?: return Result.NotAKey
+            if (runCatching { ShoebillKeys.recipient(binary) }.isFailure) return Result.Unsupported
+            return Result.Usable(fp, armor(binary), CPKeyInfo.userIDName(binary))
+        }
         if (isSecretKey(binary)) return Result.SecretKey
 
         val first = firstRing(binary) ?: return Result.NotAKey
@@ -70,15 +77,8 @@ object CPContactKey {
         if (!primary.isMasterKey) return Result.NotAKey
         if (primary.hasRevocation()) return Result.Unsupported
 
-        val composite = CPCompositeKeys.encryptionSubkey(ring)
-        val usable = when (primary.version) {
-            4 -> primary.algorithm == PublicKeyAlgorithmTags.EDDSA_LEGACY &&
-                composite == null &&
-                CPMessenger.findEncryptionKey(ring)?.let { !it.isMasterKey && it.algorithm == PublicKeyAlgorithmTags.ECDH } == true
-            6 -> primary.algorithm == PublicKeyAlgorithmTags.Ed25519 &&
-                composite != null && CPKeyTrust.isBound(ring, composite)
-            else -> false
-        }
+        val usable = primary.version in listOf(4,6) && primary.algorithm in listOf(1,3,19,22,27,28) &&
+            runCatching { ShoebillKeys.recipient(first) }.isSuccess
         if (!usable) return Result.Unsupported
 
         val armored = armor(first)

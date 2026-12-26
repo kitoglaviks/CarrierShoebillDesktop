@@ -155,13 +155,13 @@ class D8Test {
         val mac = LaunchAtLogin(home, "mac os x", "/Applications/CarrierPony.app/Contents/MacOS/CarrierPony")
         assertTrue(mac.isSupported); assertFalse(mac.isEnabled())
         assertTrue(mac.setEnabled(true)); assertTrue(mac.isEnabled())
-        val plist = String(Files.readAllBytes(home.resolve("Library/LaunchAgents/com.carrierpony.desktop.plist")))
+        val plist = String(Files.readAllBytes(home.resolve("Library/LaunchAgents/com.carriershoebill.desktop.plist")))
         assertTrue(plist.contains("<string>/Applications/CarrierPony.app/Contents/MacOS/CarrierPony</string>") && plist.contains("--hidden"))
         assertTrue(mac.setEnabled(false)); assertFalse(mac.isEnabled())
 
         val linux = LaunchAtLogin(home, "linux", "/opt/carrierpony/bin/CarrierPony", xdgConfigHome = null)
         assertTrue(linux.setEnabled(true))
-        assertTrue(String(Files.readAllBytes(home.resolve(".config/autostart/carrierpony.desktop"))).contains("Exec=\"/opt/carrierpony/bin/CarrierPony\" --hidden"))
+        assertTrue(String(Files.readAllBytes(home.resolve(".config/autostart/carriershoebill.desktop"))).contains("Exec=\"/opt/carrierpony/bin/CarrierPony\" --hidden"))
 
         val calls = mutableListOf<List<String>>()
         val win = LaunchAtLogin(home, "windows 11", "C:\\Program Files\\CarrierPony\\CarrierPony.exe", runRegistry = { calls.add(it); 0 })

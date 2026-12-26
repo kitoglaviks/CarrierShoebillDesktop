@@ -1,5 +1,5 @@
 // FilesScreen.kt
-// CarrierPony Desktop. D11: the Files destination, ported from Android's ui/FilesScreen.kt (DRIFT
+// CarrierShoebill Desktop. D11: the Files destination, ported from Android's ui/FilesScreen.kt (DRIFT
 // WATCH: ui/ is not vendored). A transfer space over the same message store: every attachment ever
 // sent or received, as one reverse-chronological list with a file-manager feel, plus a send flow
 // that picks a contact and files directly. Nothing new is stored; this is purely a surface.
@@ -238,7 +238,7 @@ private fun SendFileDialog(session: DesktopSession, contacts: List<Contact>, ini
 
     fun addPaths(paths: List<Path>) {
         if (paths.isEmpty()) return
-        val already = picked.sumOf { it.data.size.toLong() }
+        val already = picked.sumOf { it.length }
         ui.launch {
             try { picked = picked + withContext(Dispatchers.IO) { Attachments.fromFiles(paths, already) }; notice = null }
             catch (e: Attachments.Rejected) { notice = e.message }
@@ -290,7 +290,7 @@ private fun SendFileDialog(session: DesktopSession, contacts: List<Contact>, ini
             }) { Text(tr("files_pick")) }
             for (a in picked) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${a.filename} (${UiFormat.sizeLabel(a.data.size.toLong())})", style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text("${a.filename} (${UiFormat.sizeLabel(a.length)})", style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     TextButton(onClick = { picked = picked - a }) { Text(tr("common_remove")) }
                 }
             }

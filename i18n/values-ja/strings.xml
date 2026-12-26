@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CarrierPony Desktop: desktop-owned strings, 日本語.
+  CarrierShoebill Desktop: desktop-owned strings, 日本語.
   Same keys as i18n/values/strings.xml; a key missing here reads English. Never add a key
   here that the English file does not declare. Placeholders are java.util.Formatter syntax.
 -->
 <resources>
-    <string name="d_firstrun_title">CarrierPony へようこそ</string>
+    <string name="d_firstrun_title">CarrierShoebill へようこそ</string>
     <string name="d_firstrun_body">起動パスフレーズを決めてください。このコンピュータ上の鍵とメッセージを保護し、アプリを開くたびに入力します。復旧手段はありません。忘れると、ここにあるデータは開けなくなります。</string>
     <string name="d_launch_passphrase">起動パスフレーズ</string>
     <string name="d_launch_passphrase_repeat">パスフレーズをもう一度</string>
@@ -16,10 +16,10 @@
     <string name="d_restore_one_device">復元すると、このアイデンティティはここに移ります。マルチデバイス対応が入るまでは、一度に一台の端末でだけ使ってください。同じアイデンティティを二台で使うと、封印されたメッセージを互いに奪い合います。</string>
     <string name="d_backup_label">バックアップのテキスト</string>
     <string name="d_backup_save_file">ファイルに保存</string>
-    <string name="d_tray_open">CarrierPony を開く</string>
+    <string name="d_tray_open">CarrierShoebill を開く</string>
     <string name="d_tray_lock">ロック</string>
     <string name="d_tray_quit">終了</string>
-    <string name="d_tray_tooltip_unread">CarrierPony、未読 %1$d 件</string>
+    <string name="d_tray_tooltip_unread">CarrierShoebill、未読 %1$d 件</string>
     <string name="d_messages_pick_title">会話を選択</string>
     <string name="d_messages_pick_body">左側から連絡先、グループ、チャンネルを選ぶか、鉛筆ボタンで新しく始めてください。</string>
     <string name="d_account_unnamed">名前なし</string>
@@ -56,8 +56,8 @@
     <string name="d_settings_notify">新着メッセージを通知</string>
     <string name="d_settings_notify_sender">送信者を表示</string>
     <string name="d_settings_notify_sender_sub">オフにすると、部屋の向こうからでも読める通知に名前が出なくなります。</string>
-    <string name="d_settings_close_to_tray">ウィンドウを閉じても CarrierPony をトレイで動かし続ける</string>
-    <string name="d_settings_launch_at_login">ログイン時に CarrierPony を起動</string>
+    <string name="d_settings_close_to_tray">ウィンドウを閉じても CarrierShoebill をトレイで動かし続ける</string>
+    <string name="d_settings_launch_at_login">ログイン時に CarrierShoebill を起動</string>
     <string name="d_settings_launch_failed">ログイン項目を変更できませんでした。</string>
     <string name="d_settings_launch_unavailable">ログイン時の起動はインストール版で利用できます。開発実行では利用できません。</string>
     <string name="d_settings_lock_minutes">無操作でロックするまでの分数</string>
@@ -66,9 +66,9 @@
     <string name="d_settings_downloads_choose">選択…</string>
     <string name="d_settings_open_folder">フォルダを開く</string>
     <string name="d_settings_downloads_note">ファイルは保存するか開くまで、アプリ内で暗号化されたままです。</string>
-    <string name="d_settings_lan_firewall">オンにすると待ち受けポートが開くため、macOS や Windows がファイアウォールで CarrierPony を許可するか尋ねることがあります。</string>
-    <string name="d_settings_lan_nearby">近くの CarrierPony 端末</string>
-    <string name="d_settings_relay_note">新しいリレーは次回 CarrierPony を起動したときに有効になります。メッセージをやり取りできるのは、同じリレーを使っている相手だけです。</string>
+    <string name="d_settings_lan_firewall">オンにすると待ち受けポートが開くため、macOS や Windows がファイアウォールで CarrierShoebill を許可するか尋ねることがあります。</string>
+    <string name="d_settings_lan_nearby">近くの CarrierShoebill 端末</string>
+    <string name="d_settings_relay_note">新しいリレーは次回 CarrierShoebill を起動したときに有効になります。メッセージをやり取りできるのは、同じリレーを使っている相手だけです。</string>
     <string name="d_settings_updates">アップデート</string>
     <string name="d_updates_idle">アップデートの確認はまだ実行されていません。</string>
     <string name="d_updates_checking">確認中…</string>
@@ -85,7 +85,7 @@
     <string name="d_about_repo">GitHub のソースコード</string>
     <string name="d_about_issues">バグを報告</string>
     <string name="d_about_copyright">Copyright 2026 Kevin Stewart. Apache License 2.0.</string>
-    <string name="d_feedback_subject">CarrierPony デスクトップ版へのフィードバック</string>
+    <string name="d_feedback_subject">CarrierShoebill デスクトップ版へのフィードバック</string>
     <string name="d_status_open_failed">ブラウザを開けませんでした。アドレスはクリップボードにあります: %1$s</string>
     <string name="d_err_passphrase_short">%1$d 文字以上にしてください。</string>
     <string name="d_err_passphrase_mismatch">2 つのパスフレーズが一致しません。</string>

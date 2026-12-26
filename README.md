@@ -1,56 +1,26 @@
-# CarrierPony Desktop
+# CarrierShoebill Desktop
 
-CarrierPony for **macOS, Linux, and Windows**. The desktop member of the
-[CarrierPony](https://carrierpony.com) family: a private messenger and secure file transfer app
-built on real OpenPGP encryption. No phone number, no email, no account.
-
-## Not a rewrite
-
-This app compiles the same crypto core and messaging code the CarrierPony Android app ships, vendored verbatim under
-[`vendor/`](vendor/) from the CarrierPonyAndroid repository. One tested implementation means the
-desktop opens what the phones send, and there is far less code that could drift. What is desktop-specific lives under [`src/`](src/): the app itself in `com.carrierpony.desktop`,
-plus small replacements for the handful of Android-bound files, inventoried in
-[`vendor/README.md`](vendor/README.md).
-
-## Build & run
-
-Requires a JDK 17 or newer.
+Независимый форк CarrierPony Desktop. Использует отдельный каталог данных и отдельные идентификаторы установки. Требуется JDK 17.
 
 ```sh
-./gradlew run                      # launch the GUI
-./gradlew run --args="selftest"    # verify the crypto core runs on this JVM
-./gradlew run --args="version"
-./gradlew test                     # unit suite, including the vendored core's own tests
+./gradlew test
+./gradlew run
 ```
 
-The same binary is both the GUI and the `carrierpony` command line: a bare launch opens the app,
-a verb runs the command. `./gradlew run --args="help"` lists the verbs: `init`, `create`,
-`restore`, `backup`, `invite`, `accept`, `list-contacts`, `send`, `inbox` and a few more. The
-launch passphrase is read from `CARRIERPONY_PASSPHRASE` or a prompt, never from an argument.
+Для пакетов запустите `./gradlew packageDeb` на Linux, `packageMsi` на Windows или `packageDmg` на macOS. GitHub Actions собирает неподписанные пакеты на трёх ОС. Общий код и переводы находятся в `vendor/`. Для повторной синхронизации с соседним Android-проектом служит `tools/sync-vendor.sh`.
 
-## Install
+## Первый запуск
 
-Installers for every release are on the
-[releases page](https://github.com/norsehorse-dev/CarrierPonyDesktop/releases): a notarized
-`.dmg` for macOS (Apple silicon), an `.msi` for Windows, and a `.deb`, a portable `.tar.gz` and
-an `.AppImage` for Linux on x86_64 and ARM64. Every file has a detached PGP signature and is
-listed in a signed `SHA256SUMS`. Nothing needs a JDK; the runtime is bundled.
+1. Введите HTTPS-адрес ретранслятора без пути, например `https://relay.example.org`. Встроенного сервера нет. Для закрытой регистрации по приглашению введите код в том же окне. Код хранится в памяти процесса. Используйте один сервер с собеседниками.
+2. Создайте identity. Профиль **Post-Quantum** сочетает подпись Ed25519 v6 с шифрованием ML-KEM-768 + X25519. В **Full** и **Max** добавлены составные подписи ML-DSA. В расширенном режиме выбираются совместимые алгоритмы подписи и шифрования. Доступны программные профили PGPony Android, включая варианты v4, v6 и LibrePGP, RSA и ECDSA. При классическом шифровании приложение предупреждает и разрешает общение.
+3. Сохраните резервную копию. Пароль копии и пароль самого ключа независимы. Защищённый ключ требует обоих при восстановлении. Значение 0 в поле срока действия означает бессрочный ключ.
 
-On Windows the command line is `carrierpony-cli`; on macOS and Linux the app binary is also the
-command.
+## Переписка
 
-## Status
+Нажмите правой кнопкой на сообщение, чтобы ответить или открыть набор реакций. В ответе передаётся идентификатор оригинала. Переход к нему работает, пока он есть в локальной истории. При удалении или истечении срока оригинала цитата исчезает. В каналах отвечают только администраторы на публикации канала.
 
-**1.0.0 in preparation.** The window is the phone app's look on a desktop frame: Messages,
-Files and Settings on a rail; pairing by invite or QR; safety numbers; groups and broadcast
-channels; file attachments with drag, drop and paste; several accounts; direct delivery on the
-local network; a tray with an unread badge, notifications and an idle lock; nine languages,
-switchable without a restart. Packaging and CI are in place; the first tagged release is next.
-The plan of record is [`PLANNING_DESKTOP_1_0_0.md`](PLANNING_DESKTOP_1_0_0.md), and phase
-records are in [`docs/phases/`](docs/phases/). Releases follow [`RELEASING.md`](RELEASING.md).
+Двойное нажатие ставит 👍. Выбор другой реакции заменяет предыдущую, повторный выбор её снимает. Нажмите на счётчик, чтобы посмотреть имена. В канале подписчик передаёт реакцию администраторам, список подписчиков другим читателям не раскрывается. Ответы и реакции проходят через зашифрованные сообщения. Системных push-уведомлений нет.
 
-## License
+Для файлов до 1 ГиБ на сообщение нужен [CarrierShoebill-Relay](https://github.com/kitoglaviks/CarrierShoebill-Relay). Крупные файлы разбиваются на части по 2 МиБ и шифруются до отправки. Сервер хранит их не более часа с начала загрузки. Оставьте приложение открытым до завершения передачи. После прерывания процесса может понадобиться повторная отправка файла. Серверное время хранения не удаляет уже доставленную историю с устройств.
 
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-Copyright 2026 Kevin Stewart.
+Это экспериментальный форк. Взаимодействие с оригинальными клиентами для новых профилей, реакций и больших файлов не гарантируется. Криптографические изменения не проходили независимый аудит. Ветка исходного проекта описана в [README.upstream.md](README.upstream.md).

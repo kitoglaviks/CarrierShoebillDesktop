@@ -1,5 +1,5 @@
 // Vault.kt
-// CarrierPony Desktop. The launch passphrase and the key it unlocks.
+// CarrierShoebill Desktop. The launch passphrase and the key it unlocks.
 //
 // Android wraps every secret under a non-exportable AndroidKeyStore key. A desktop has no single
 // equivalent, so the 1.0 decision is a passphrase typed at launch: Argon2id turns it into a

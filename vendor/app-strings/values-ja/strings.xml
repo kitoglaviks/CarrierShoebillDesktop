@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CarrierPony</string>
-    <string name="lock_title">CarrierPony はロック中です</string>
+    <string name="app_name">CarrierShoebill</string>
+    <string name="lock_title">CarrierShoebill はロック中です</string>
     <string name="lock_body">指紋、顔、または端末の認証情報でロックを解除します。</string>
     <string name="lock_unlock">ロック解除</string>
     <string name="lock_dropped_title">保存されませんでした</string>
-    <string name="lock_dropped_body">システムのダイアログが2分以上開いていたため、アプリロックがかかり、CarrierPony は選択した内容を使用しませんでした。保存や添付は行われていません。もう一度お試しください。</string>
+    <string name="lock_dropped_body">システムのダイアログが2分以上開いていたため、アプリロックがかかり、CarrierShoebill は選択した内容を使用しませんでした。保存や添付は行われていません。もう一度お試しください。</string>
     <string name="common_cancel">キャンセル</string>
     <string name="common_done">完了</string>
     <string name="common_back">戻る</string>
@@ -122,7 +122,7 @@
     <string name="backup_share_failed">ファイルを共有できませんでした。コピーをお試しください。</string>
     <string name="backup_share_chooser">バックアップを共有</string>
     <string name="restore_title">バックアップをインポート</string>
-    <string name="restore_body">暗号化された CarrierPony バックアップを貼り付け、そのパスフレーズを入力して、この端末でアイデンティティを復元します。</string>
+    <string name="restore_body">暗号化された CarrierShoebill バックアップを貼り付け、そのパスフレーズを入力して、この端末でアイデンティティを復元します。</string>
     <string name="restore_button">復元</string>
     <string name="restore_failed">復元できませんでした。バックアップの内容とパスフレーズを確認してください。</string>
     <string name="import_title">鍵をインポート</string>
@@ -134,7 +134,7 @@
     <string name="import_replaces">インポートすると、この端末の現在のアイデンティティが置き換わります。まだ必要な場合は先にバックアップしてください。</string>
     <string name="import_file_unreadable">そのファイルをテキスト鍵として読み取れませんでした。</string>
     <string name="import_failed">インポートに失敗しました。</string>
-    <string name="report_intro">通報は CarrierPony の開発者に送られ、確認されます。メッセージはエンドツーエンドで暗号化されているため、以下に含めた内容だけが共有されます。</string>
+    <string name="report_intro">通報は CarrierShoebill の開発者に送られ、確認されます。メッセージはエンドツーエンドで暗号化されているため、以下に含めた内容だけが共有されます。</string>
     <string name="report_reason">理由</string>
     <string name="report_spam">スパム</string>
     <string name="report_harassment">嫌がらせまたは虐待</string>
@@ -163,8 +163,8 @@
     <string name="pair_enter_invite">招待を入力</string>
     <string name="pair_hub_hint">対面なら、1回のスキャンで両方の端末がペアリングされます。リモート招待はすぐにつながります。その後セーフティナンバーを見比べて、連絡先を検証済みにしましょう。</string>
     <string name="pair_pairing">ペアリング中…</string>
-    <string name="pair_bad_qr">その QR コードは有効な CarrierPony コードではないか、フィンガープリントが鍵と一致しません。</string>
-    <string name="pair_scan_prompt">CarrierPony コードをスキャン</string>
+    <string name="pair_bad_qr">その QR コードは有効な CarrierShoebill コードではないか、フィンガープリントが鍵と一致しません。</string>
+    <string name="pair_scan_prompt">CarrierShoebill コードをスキャン</string>
     <string name="pair_your_code_cd">あなたのペアリングコード</string>
     <string name="pair_preparing">コードを準備中…</string>
     <string name="pair_your_fingerprint">あなたのフィンガープリント</string>
@@ -181,12 +181,12 @@
     <string name="pair_demo_needs_identity">先にアイデンティティを作成してから、もう一度デモコードをお試しください。</string>
     <string name="pair_couldnt_pair_invite">ペアリングできませんでした。招待と通信状態を確認してください。</string>
     <string name="pair_couldnt_pair">ペアリングできませんでした。通信状態を確認して、もう一度お試しください。</string>
-    <string name="pair_peer_needs_update">この連絡先は古いバージョンの CarrierPony を使っています。バージョン 4.0 以降へのアップデートを依頼してから、もう一度ペアリングしてください。</string>
-    <string name="pair_needs_4_0_note">このコードを使うには、相手に CarrierPony 4.0 以降が必要です。</string>
+    <string name="pair_peer_needs_update">この連絡先は古いバージョンの CarrierShoebill を使っています。バージョン 4.0 以降へのアップデートを依頼してから、もう一度ペアリングしてください。</string>
+    <string name="pair_needs_4_0_note">このコードを使うには、相手に CarrierShoebill 4.0 以降が必要です。</string>
     <string name="pair_add_by_key">公開鍵で追加</string>
     <string name="pair_add_by_key_title">公開鍵で追加</string>
-    <string name="pair_key_intro">相手の CarrierPony 公開鍵を貼り付けるか、ファイルから開いてください。相手には、あなたを連絡先に追加するためのリクエストが届きます。</string>
-    <string name="pair_key_needs_4_0_note">相手があなたのリクエストを見るには、CarrierPony 4.0 以降が必要です。</string>
+    <string name="pair_key_intro">相手の CarrierShoebill 公開鍵を貼り付けるか、ファイルから開いてください。相手には、あなたを連絡先に追加するためのリクエストが届きます。</string>
+    <string name="pair_key_needs_4_0_note">相手があなたのリクエストを見るには、CarrierShoebill 4.0 以降が必要です。</string>
     <string name="pair_key_open_file">ファイルを開く</string>
     <string name="pair_key_pick_app">鍵管理アプリから選ぶ</string>
     <string name="pair_key_pgpony_note">PGPony から選ぶには、PGPony 4.8.1 以降が必要です。</string>
@@ -194,10 +194,10 @@
     <string name="pair_key_add">連絡先を追加</string>
     <string name="pair_key_err_secret">これは秘密鍵です。秘密鍵は決して誰にも渡さないでください。相手に、相手の公開鍵を送ってもらってください。</string>
     <string name="pair_key_err_not_key">公開鍵ではないようです。</string>
-    <string name="pair_key_err_unsupported">CarrierPony はこの種類の鍵を使用できません。相手の CarrierPony アプリにある公開鍵を、相手から受け取ってください。</string>
+    <string name="pair_key_err_unsupported">CarrierShoebill はこの種類の鍵を使用できません。相手の CarrierShoebill アプリにある公開鍵を、相手から受け取ってください。</string>
     <string name="pair_key_err_own">これはあなた自身の鍵です。</string>
     <string name="pair_key_err_already">%1$s はすでに連絡先に登録されています。</string>
-    <string name="pair_key_err_not_on_relay">お使いのリレーには、この鍵を持つ人がいません。相手がこの鍵で CarrierPony をセットアップしているか確認してください。</string>
+    <string name="pair_key_err_not_on_relay">お使いのリレーには、この鍵を持つ人がいません。相手がこの鍵で CarrierShoebill をセットアップしているか確認してください。</string>
     <string name="pair_key_err_send">リクエストを送信できませんでした。通信状態を確認して、もう一度お試しください。</string>
     <string name="pair_key_err_file">そのファイルを読み取れませんでした。</string>
     <string name="pair_sub_request_sent">リクエストを送信しました。すぐにメッセージを送れます。相手が承諾すると、あなたのメッセージが相手に表示されます。セーフティナンバーを見比べるまで、この連絡先は未検証です。</string>
@@ -252,21 +252,21 @@
     <string name="onb_connect_body">いま招待を交換して友だちとペアリングするか、あとからアプリ内でいつでもできます。</string>
     <string name="onb_pair_now">今すぐペアリング</string>
     <string name="onb_done_title">準備完了</string>
-    <string name="onb_done_body">アイデンティティはこの端末に用意できました。CarrierPony へようこそ。</string>
-    <string name="onb_enter">CarrierPony を始める</string>
+    <string name="onb_done_body">アイデンティティはこの端末に用意できました。CarrierShoebill へようこそ。</string>
+    <string name="onb_enter">CarrierShoebill を始める</string>
     <string name="settings_legal">法的情報</string>
     <string name="settings_privacy_policy">プライバシーポリシー</string>
     <string name="settings_terms">利用規約</string>
-    <string name="exit_q">CarrierPonyを終了しますか？</string>
+    <string name="exit_q">CarrierShoebillを終了しますか？</string>
     <string name="exit_body">アプリを閉じてもよろしいですか？</string>
     <string name="exit_confirm">終了</string>
     <string name="settings_support">サポート</string>
     <string name="settings_send_feedback">フィードバックを送信</string>
-    <string name="feedback_subject">CarrierPony for Android フィードバック</string>
+    <string name="feedback_subject">CarrierShoebill for Android フィードバック</string>
     <string name="edu_title">暗号化の仕組み</string>
-    <string name="edu_intro">CarrierPonyは、実績ある暗号化標準OpenPGPですべてのメッセージとファイルを保護します。それが何を意味するのか、わかりやすく説明します。</string>
+    <string name="edu_intro">CarrierShoebillは、実績ある暗号化標準OpenPGPですべてのメッセージとファイルを保護します。それが何を意味するのか、わかりやすく説明します。</string>
     <string name="edu_keys_title">あなたの鍵</string>
-    <string name="edu_keys_body">CarrierPonyをセットアップすると、デバイスが鍵ペアを作成します。ペアリングで共有する公開鍵と、デバイスから決して出ない秘密鍵です。公開鍵で誰でもメッセージを封印できますが、開けられるのはあなたの秘密鍵だけです。</string>
+    <string name="edu_keys_body">CarrierShoebillをセットアップすると、デバイスが鍵ペアを作成します。ペアリングで共有する公開鍵と、デバイスから決して出ない秘密鍵です。公開鍵で誰でもメッセージを封印できますが、開けられるのはあなたの秘密鍵だけです。</string>
     <string name="edu_e2e_title">常にエンドツーエンド</string>
     <string name="edu_e2e_body">メッセージとファイルは送信前にデバイス上で暗号化され、相手のデバイス上でのみ復号されます。中間のリレーは封印された封筒を転送するだけで、中身を読むことはできません。私たちにも読めません。</string>
     <string name="edu_verify_title">連絡先の確認</string>
@@ -274,7 +274,7 @@
     <string name="edu_practices_title">良い習慣</string>
     <string name="edu_practices_body">アプリロックを有効にしておきましょう。アイデンティティをバックアップし、パスフレーズを安全な場所に保管してください。連絡先を確認し、招待は信頼できる経路でのみ共有しましょう。デバイスを紛失した場合は、バックアップから復元して再度ペアリングしてください。</string>
     <string name="edu_more_title">もっと詳しく知りたい？</string>
-    <string name="edu_more_body">CarrierPonyの暗号技術はオープンソースのPGPonyCoreに基づいています。暗号化の仕組みは誰でも検証できます。</string>
+    <string name="edu_more_body">CarrierShoebillの暗号技術はオープンソースのPGPonyCoreに基づいています。暗号化の仕組みは誰でも検証できます。</string>
     <string name="push_channel_name">メッセージ</string>
     <string name="push_channel_desc">新しい暗号化メッセージ</string>
     <string name="push_body">新しいメッセージがあります。</string>
@@ -304,9 +304,9 @@
     <string name="export_encrypt">パスフレーズで暗号化</string>
     <string name="export_passphrase">パスフレーズ</string>
     <string name="export_confirm">パスフレーズを確認</string>
-    <string name="export_encrypt_note">ファイルはあなたのパスフレーズで封印され、ID バックアップと同じ暗号化が使われ、CarrierPony または任意の OpenPGP ツールで開けます。パスフレーズがなければ読めないので、大切に保管してください。</string>
+    <string name="export_encrypt_note">ファイルはあなたのパスフレーズで封印され、ID バックアップと同じ暗号化が使われ、CarrierShoebill または任意の OpenPGP ツールで開けます。パスフレーズがなければ読めないので、大切に保管してください。</string>
     <string name="export_plaintext_warning">ファイルは暗号化されていないプレーンテキストとして書き込まれます。入手した人は誰でも会話全体を読めます。</string>
-    <string name="export_expiry_warning">CarrierPony 内のメッセージは自動的に期限切れになりますが、エクスポートしたコピーは期限切れにならず、消去時間を過ぎても残ります。添付ファイルは名前のみ記載され、内容は含まれません。</string>
+    <string name="export_expiry_warning">CarrierShoebill 内のメッセージは自動的に期限切れになりますが、エクスポートしたコピーは期限切れにならず、消去時間を過ぎても残ります。添付ファイルは名前のみ記載され、内容は含まれません。</string>
     <string name="export_action">エクスポート</string>
     <string name="export_need_passphrase">エクスポートを暗号化するにはパスフレーズを入力してください。</string>
     <string name="export_passphrase_mismatch">パスフレーズが一致しません。</string>
@@ -324,8 +324,8 @@
     <string name="group_rename">グループ名を変更</string>
     <string name="group_add_members">メンバーを追加</string>
     <string name="group_needs_update_title">先にアップデートが必要です</string>
-    <string name="group_needs_update_body">このグループには、4.0 の新しいアイデンティティを使っている人が含まれることになります。古いバージョンの CarrierPony では、このアイデンティティを認識できません。次の人にバージョン 4.0 以降へのアップデートを依頼してください: %1$s。すでにアップデート済みの場合は、相手がオンラインになった後でもう一度お試しください。</string>
-    <string name="channel_needs_update">このチャンネルの管理者は古いバージョンの CarrierPony を使っています。バージョン 4.0 以降へのアップデートを依頼してから、もう一度購読してください。</string>
+    <string name="group_needs_update_body">このグループには、4.0 の新しいアイデンティティを使っている人が含まれることになります。古いバージョンの CarrierShoebill では、このアイデンティティを認識できません。次の人にバージョン 4.0 以降へのアップデートを依頼してください: %1$s。すでにアップデート済みの場合は、相手がオンラインになった後でもう一度お試しください。</string>
+    <string name="channel_needs_update">このチャンネルの管理者は古いバージョンの CarrierShoebill を使っています。バージョン 4.0 以降へのアップデートを依頼してから、もう一度購読してください。</string>
     <string name="group_admin">管理者</string>
     <string name="group_remove">削除</string>
     <string name="group_add">追加</string>
@@ -340,20 +340,20 @@
     <string name="settings_relay">リレー</string>
     <string name="relay_server">リレーサーバー</string>
     <string name="relay_custom">カスタム</string>
-    <string name="relay_default">デフォルト</string>
+    <string name="relay_default">Not configured</string>
     <string name="relay_current">現在のリレー</string>
     <string name="relay_custom_section">カスタムリレー</string>
     <string name="relay_test">接続をテスト</string>
     <string name="relay_reachable">リレーに到達でき、プロトコルに対応しています</string>
     <string name="relay_bad_url">有効な https:// アドレスを入力してください</string>
     <string name="relay_unreachable">接続できませんでした: %1$s</string>
-    <string name="relay_footer">https のアドレスである必要があります。同じリレーを指しているアプリの相手とのみメッセージを交換できます。ペアリングの前に切り替えるか、後で再度ペアリングしてください。セルフホストのリレーはプッシュ通知を送信できないため、CarrierPony を開いているときにメッセージを受信します。</string>
+    <string name="relay_footer">https のアドレスである必要があります。同じリレーを指しているアプリの相手とのみメッセージを交換できます。ペアリングの前に切り替えるか、後で再度ペアリングしてください。セルフホストのリレーはプッシュ通知を送信できないため、CarrierShoebill を開いているときにメッセージを受信します。</string>
     <string name="relay_use">このリレーを使用</string>
-    <string name="relay_reset">CarrierPony のリレーに戻す</string>
+    <string name="relay_reset">Clear relay address</string>
     <string name="relay_use_q">このリレーを使用しますか？</string>
-    <string name="relay_switch_body">新しいリレーに接続するには、CarrierPony を終了してもう一度開いてください。あなたのアイデンティティはこの端末に残りますが、新しいリレーで連絡先と再度ペアリングする必要があります。</string>
+    <string name="relay_switch_body">新しいリレーに接続するには、CarrierShoebill を終了してもう一度開いてください。あなたのアイデンティティはこの端末に残りますが、新しいリレーで連絡先と再度ペアリングする必要があります。</string>
     <string name="relay_saved">リレーを保存しました</string>
-    <string name="relay_saved_body">変更を反映するには、CarrierPony を終了してもう一度開いてください。</string>
+    <string name="relay_saved_body">変更を反映するには、CarrierShoebill を終了してもう一度開いてください。</string>
 
     <!-- Relay setup during onboarding -->
     <string name="relay_onb_use">カスタムリレーを使用</string>
@@ -367,8 +367,8 @@
 
     <!-- Push gateway opt-in -->
     <string name="relay_push_header">プッシュ通知</string>
-    <string name="relay_push_toggle">CarrierPony のプッシュサービスを使用</string>
-    <string name="relay_push_notice">セルフホストのリレーはプッシュ通知を送信できません。これをオンにすると、代わりに CarrierPony のプッシュサービス経由で通知を受け取れます。メッセージが待っているという合図のみを受け取り、送信者やメッセージの内容は受け取りません。オフの場合は、アプリを開いているときにメッセージを受信します。</string>
+    <string name="relay_push_toggle">CarrierShoebill のプッシュサービスを使用</string>
+    <string name="relay_push_notice">セルフホストのリレーはプッシュ通知を送信できません。これをオンにすると、代わりに CarrierShoebill のプッシュサービス経由で通知を受け取れます。メッセージが待っているという合図のみを受け取り、送信者やメッセージの内容は受け取りません。オフの場合は、アプリを開いているときにメッセージを受信します。</string>
     <string name="settings_account_sub">プロフィール、ペアリング、バックアップ、ロック</string>
     <string name="settings_relay_sub">リレーを選択または自分でホスト</string>
     <string name="settings_more_from">NorseHorse の他のアプリ</string>
@@ -384,7 +384,7 @@
     <string name="settings_sub_stegpony">写真にメッセージを隠す</string>
     <string name="settings_pony_family">ポニーファミリー全体を見る</string>
     <string name="settings_pony_family_sub">すべての NorseHorse アプリを一か所に</string>
-    <string name="settings_source_repo">GitHub の CarrierPony</string>
+    <string name="settings_source_repo">GitHub の CarrierShoebill</string>
     <string name="settings_source_core">監査可能な暗号コア</string>
     <string name="chat_sealed">封印済み</string>
     <string name="chat_standard">標準</string>
@@ -402,7 +402,7 @@
     <string name="accounts_add_limit">アカウントを分けても、メッセージと連絡先はこの端末上で分離されるだけです。両方が同じ端末とネットワークから来ていることはリレーに隠せないため、リレーを監視している人には関連していると分かる可能性があります。</string>
     <string name="accounts_continue">続ける</string>
     <string name="settings_lan_title">ローカルネットワーク</string>
-    <string name="settings_lan_sub">近くの CarrierPony デバイス</string>
+    <string name="settings_lan_sub">近くの CarrierShoebill デバイス</string>
     <string name="settings_lan_direct">このネットワークで直接接続</string>
     <string name="settings_lan_reachable">直接つながる連絡先</string>
     <string name="settings_lan_direct_sub">リレーを使わずに、この Wi-Fi 上の連絡先に直接つながります。直接やり取りする相手に端末のローカル IP が伝わります。オフにするとすべてリレー経由になります。</string>
@@ -468,12 +468,12 @@
     <string name="notif_heading_mode">通知の受け取り方</string>
     <string name="notif_mode_fcm">新しいメッセージは、Google の Firebase Cloud Messaging 経由のプッシュで届きます。Google には何かが届いたことは分かりますが、送信者や内容が知られることはありません。</string>
     <string name="notif_mode_up">新しいメッセージは、送信されるとすぐに %1$s 経由のプッシュで届きます。</string>
-    <string name="notif_mode_pending">%1$s のセットアップが終わるのを待っています。終わるまでは、CarrierPony がバックグラウンドで新しいメッセージを確認します。</string>
-    <string name="notif_mode_check">アプリを閉じている間、CarrierPony は約15分ごとに新しいメッセージを確認します。Android がバッテリー節約のためにこの間隔を延ばすことがあるため、通知がメッセージより遅れて届く場合があります。</string>
+    <string name="notif_mode_pending">%1$s のセットアップが終わるのを待っています。終わるまでは、CarrierShoebill がバックグラウンドで新しいメッセージを確認します。</string>
+    <string name="notif_mode_check">アプリを閉じている間、CarrierShoebill は約15分ごとに新しいメッセージを確認します。Android がバッテリー節約のためにこの間隔を延ばすことがあるため、通知がメッセージより遅れて届く場合があります。</string>
     <string name="notif_heading_service">プッシュサービス</string>
     <string name="notif_option_none">なし（バックグラウンドで確認）</string>
     <string name="notif_none_installed">UnifiedPush ディストリビューターがインストールされていません。メッセージが届いたときに通知を受け取るには、Sunup や ntfy などをインストールしてください。</string>
-    <string name="notif_gateway_needed">お使いのリレーは、自身ではプッシュ通知を送信できません。このリレーで UnifiedPush を使うには、「リレー」設定で「プッシュ通知」をオンにしてください。それまでは、CarrierPony がバックグラウンドで確認します。</string>
+    <string name="notif_gateway_needed">お使いのリレーは、自身ではプッシュ通知を送信できません。このリレーで UnifiedPush を使うには、「リレー」設定で「プッシュ通知」をオンにしてください。それまでは、CarrierShoebill がバックグラウンドで確認します。</string>
     <string name="notif_privacy_up">UnifiedPush サーバーには、この端末にメッセージが届いたタイミングが分かりますが、送信者や内容が知られることはありません。自分でサーバーを運用すれば、その情報も手元に留まります。</string>
     <string name="notif_system_settings">システムの通知設定</string>
 

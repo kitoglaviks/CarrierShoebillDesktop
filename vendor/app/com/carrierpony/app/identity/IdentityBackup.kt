@@ -33,6 +33,7 @@ object IdentityBackup {
     fun export(identity: Identity, passphrase: String): String {
         val payload = JSONObject()
             .put("v", 1)
+            .put("protected",identity.protected)
             .put("fpr", identity.fingerprint.hex)
             .put("pub", identity.armoredPublicKey)
             .put("sec", Base64.Default.encode(identity.secretKey))
@@ -40,7 +41,7 @@ object IdentityBackup {
     }
 
     /** Open a backup blob with its passphrase and reconstruct the Identity. */
-    fun restore(blob: String, passphrase: String): Identity {
+    fun restore(blob: String, passphrase: String, keyPassphrase: String? = null): Identity {
         val json = try {
             CPPassphraseBox.open(blob, passphrase)
         } catch (e: Exception) {
@@ -50,9 +51,17 @@ object IdentityBackup {
             val payload = JSONObject(String(json, Charsets.UTF_8))
             val fingerprint = Fingerprint.from(payload.getString("fpr"))
                 ?: throw BackupException.malformed()
+            val secret = Base64.Default.decode(payload.getString("sec"))
+            val protected = payload.optBoolean("protected",false)
+            if (protected) {
+                if (keyPassphrase.isNullOrEmpty()) throw BackupException.malformed()
+                com.carrierpony.core.CPKeyImport.validate(secret,keyPassphrase)
+                require(com.carrierpony.core.CPKeyInfo.primaryFingerprint(secret) == fingerprint.hex)
+            }
             Identity(
                 fingerprint = fingerprint,
-                secretKey = Base64.Default.decode(payload.getString("sec")),
+                secretKey = secret,
+                protected = protected,
                 armoredPublicKey = payload.getString("pub")
             )
         } catch (e: BackupException) {

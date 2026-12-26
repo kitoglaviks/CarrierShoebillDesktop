@@ -1,5 +1,5 @@
 // Strings.kt
-// CarrierPony Desktop. D11: localization in two layers.
+// CarrierShoebill Desktop. D11: localization in two layers.
 //
 // The Android app carries every user-facing sentence in nine languages, with the vocabulary
 // (pairing, invite, safety number, sealed, relay) already settled per locale. The desktop does not

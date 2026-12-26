@@ -1,5 +1,5 @@
 // Settings.kt
-// CarrierPony Desktop. User settings the window and the controller read, over DesktopPrefs.
+// CarrierShoebill Desktop. User settings the window and the controller read, over DesktopPrefs.
 // Nothing here is secret. Defaults lean private: notifications carry no sender name, and the
 // app locks after 15 idle minutes.
 

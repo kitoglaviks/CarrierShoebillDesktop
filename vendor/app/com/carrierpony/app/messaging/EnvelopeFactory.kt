@@ -19,12 +19,19 @@ class OutgoingMessage(
     val threadID: String,
     val text: String? = null,
     val attachments: List<Attachment> = emptyList(),
-    val expiresAt: Long
+    val expiresAt: Long,
+    val replyTo: String? = null,
+    val reactionTo: String? = null,
+    val emoji: String? = null,
+    val revision: Long = 0
 ) {
     class Attachment(
         val filename: String,
         val mime: String,
-        val data: ByteArray
+        val data: ByteArray,
+        val length: Long = data.size.toLong(),
+        val open: (() -> java.io.InputStream)? = null,
+        val localParts: String? = null
     )
 }
 
@@ -52,10 +59,10 @@ class EnvelopeFactory(private val crypto: CryptoEngine) {
         for (attachment in message.attachments) {
             parts.add(attachment.data)
             meta.add(Manifest.Part(
-                kind = "file",
+                kind = if (attachment.localParts != null) "blob" else "file",
                 mime = attachment.mime,
                 filename = attachment.filename,
-                size = attachment.data.size.toLong()
+                size = attachment.length
             ))
         }
 
@@ -67,7 +74,8 @@ class EnvelopeFactory(private val crypto: CryptoEngine) {
             to = to.fingerprint.hex,
             sentAt = System.currentTimeMillis() / 1000,
             expiresAt = message.expiresAt,
-            parts = meta
+            parts = meta, replyTo = message.replyTo,
+            reactionTo = message.reactionTo, emoji = message.emoji, revision = message.revision
         )
 
         val container = CPN1.encode(manifest.encoded(), parts)
@@ -90,7 +98,7 @@ class EnvelopeFactory(private val crypto: CryptoEngine) {
                 // payload. (iOS note: OpenValue's switch drops "control" parts,
                 // which silently disables read-receipt sync and profile
                 // exchange — patch EnvelopeFactory.open there to match.)
-                "file", "control" -> files.add(part to decoded.parts[index])
+                "file", "blob", "control" -> files.add(part to decoded.parts[index])
             }
         }
 

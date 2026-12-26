@@ -1,5 +1,5 @@
 // SettingsScreen.kt
-// CarrierPony Desktop. D11: the Settings destination, a scroll of section cards in the order the
+// CarrierShoebill Desktop. D11: the Settings destination, a scroll of section cards in the order the
 // phone app uses: Accounts, Appearance (theme and language, both live), Notifications and lock,
 // Files, Local network, Relay, Updates, About (version, runtime line, links, legal) and More from
 // NorseHorse. Every control applies as soon as it changes; there is no Save button to forget.
@@ -75,7 +75,7 @@ fun SettingsScreen(controller: AppController, session: DesktopSession, accounts:
             NotificationsSection(controller.settings, onStatus)
             FilesSection(controller.settings, onStatus)
             LanSection(session)
-            RelaySection(onStatus)
+            RelaySection(controller,onStatus)
             UpdatesSection(onStatus)
             AboutSection(onStatus)
             SectionCard(tr("settings_more_from"), tr("settings_more_sub")) {
@@ -267,8 +267,6 @@ private fun LanguagePicker() {
 
 @Composable
 private fun NotificationsSection(settings: Settings, onStatus: (String) -> Unit) {
-    var notifications by remember { mutableStateOf(settings.notifications) }
-    var showSender by remember { mutableStateOf(settings.notificationsShowSender) }
     var closeToTray by remember { mutableStateOf(settings.closeToTray) }
     var lockMinutes by remember { mutableStateOf(settings.lockAfterMinutes.toString()) }
     val launcher = remember { LaunchAtLogin() }
@@ -276,8 +274,6 @@ private fun NotificationsSection(settings: Settings, onStatus: (String) -> Unit)
 
     SectionCard(tr("d_settings_notifications"), tr("d_settings_notifications_sub")) {
         Column {
-            ToggleRow(tr("d_settings_notify"), checked = notifications) { notifications = it; settings.notifications = it }
-            ToggleRow(tr("d_settings_notify_sender"), tr("d_settings_notify_sender_sub"), checked = showSender, enabled = notifications) { showSender = it; settings.notificationsShowSender = it }
             ToggleRow(tr("d_settings_close_to_tray"), checked = closeToTray) { closeToTray = it; settings.closeToTray = it }
             if (launcher.isSupported) {
                 ToggleRow(tr("d_settings_launch_at_login"), checked = launchAtLogin) { on ->
@@ -373,7 +369,9 @@ private fun LanSection(session: DesktopSession) {
 // Relay
 
 @Composable
-private fun RelaySection(onStatus: (String) -> Unit) {
+private fun RelaySection(controller: AppController, onStatus: (String) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var inviteCode by remember { mutableStateOf("") }
     var relayUrl by remember { mutableStateOf(if (AppConfig.usingCustomRelay()) AppConfig.relayBaseURL() else "") }
     var custom by remember { mutableStateOf(AppConfig.usingCustomRelay()) }
     SectionCard(tr("settings_relay"), tr("settings_relay_sub")) {
@@ -381,14 +379,15 @@ private fun RelaySection(onStatus: (String) -> Unit) {
             LabeledValue(tr("relay_current"), AppConfig.relayBaseURL(), monospace = true)
             Spacer(Modifier.height(Spacing.Small))
             SubHeading(tr("relay_custom_section"))
+            SecretInput(inviteCode,{inviteCode=it},tr("cs_invite"))
             OutlinedTextField(relayUrl, { relayUrl = it }, placeholder = { Text("https://relay.example.com") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.Small))
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
                 OutlinedButton(enabled = relayUrl.isNotBlank(), onClick = {
-                    if (AppConfig.setRelayBaseURL(relayUrl.trim())) { custom = true; onStatus(tr("relay_saved_body")) } else onStatus(tr("relay_bad_url"))
+                    if (AppConfig.setRelayBaseURL(relayUrl.trim())) { AppConfig.invite = inviteCode.trim(); scope.launch { controller.reloadRelay() }; custom = true; onStatus(tr("relay_saved_body")) } else onStatus(tr("relay_bad_url"))
                 }) { Text(tr("relay_use")) }
                 if (custom) {
-                    OutlinedButton(onClick = { AppConfig.setRelayBaseURL(null); relayUrl = ""; custom = false; onStatus(tr("relay_saved_body")) }) { Text(tr("relay_reset")) }
+                    OutlinedButton(onClick = { AppConfig.setRelayBaseURL(null); AppConfig.invite = ""; scope.launch { controller.reloadRelay() }; relayUrl = ""; custom = false; onStatus(tr("relay_saved_body")) }) { Text(tr("relay_reset")) }
                 }
             }
             Spacer(Modifier.height(Spacing.Small))
@@ -434,7 +433,7 @@ private fun UpdatesSection(onStatus: (String) -> Unit) {
 /** One line, paste-ready for a bug report. */
 internal fun runtimeDescription(): String {
     fun p(name: String) = System.getProperty(name).orEmpty()
-    return "CarrierPony ${AppVersion.VERSION} · Java ${p("java.version")} · ${p("os.name")} ${p("os.version")} (${p("os.arch")})"
+    return "CarrierShoebill ${AppVersion.VERSION} · Java ${p("java.version")} · ${p("os.name")} ${p("os.version")} (${p("os.arch")})"
 }
 
 @Composable
@@ -446,7 +445,7 @@ private fun AboutSection(onStatus: (String) -> Unit) {
                 BrandMark(48.dp)
                 Spacer(Modifier.width(Spacing.Medium))
                 Column {
-                    Text("CarrierPony", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("CarrierShoebill", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(tr("d_about_version", AppVersion.VERSION), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -460,7 +459,7 @@ private fun AboutSection(onStatus: (String) -> Unit) {
             LinkRow(tr("d_about_repo"), Links.REPO, onStatus)
             LinkRow(tr("settings_source_core"), Links.CORE, onStatus)
             LinkRow(tr("d_about_issues"), Links.ISSUES, onStatus)
-            LinkRow(tr("settings_send_feedback"), mailto(Links.SUPPORT_EMAIL, tr("d_feedback_subject")), onStatus)
+            LinkRow(tr("settings_send_feedback"), Links.ISSUES, onStatus)
             Spacer(Modifier.height(Spacing.Small))
             SubHeading(tr("settings_legal"))
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
